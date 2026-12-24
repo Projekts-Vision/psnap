@@ -1,7 +1,9 @@
 # Privacy Policy — P-Snap
 
-**Last updated:** 2026-12-23  
-**Publisher:** Projekts Vision  
+**Last updated:** 2026-12-24  
+**Publisher:** [Projekts Vision](https://projektsvision.com/)  
+**Official web policy:** [https://projektsvision.com/products/p-snap/privacy](https://projektsvision.com/products/p-snap/privacy)  
+**Product hub:** [https://projektsvision.com/products/p-snap](https://projektsvision.com/products/p-snap)  
 **Architecture:** Local-first Manifest V3 browser extension
 
 P-Snap is built so your captures stay on your device. This document accurately describes what P-Snap accesses, stores, exports, and deletes.

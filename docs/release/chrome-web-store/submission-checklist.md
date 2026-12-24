@@ -19,8 +19,8 @@ Follow both checklists sequentially with human sign-off before public publicatio
 - [ ] Owner confirms MIT license text and ownership of all source code and procedural/brand assets (`LICENSE`).
 - [ ] Confirm separate trademark/branding policy and run name availability check for **P-Snap**.
 - [ ] Verify live HTTPS URLs before publishing:
-  - Website: `https://projektsvision.com/products/p-snap/`
-  - Privacy Policy: `https://projektsvision.com/products/p-snap/privacy` (deploy `site/dist/privacy.html`)
+  - Website: `https://projektsvision.com/products/p-snap` (live)
+  - Privacy Policy: `https://projektsvision.com/products/p-snap/privacy` (live)
   - GitHub Repository & Support: `https://github.com/Projekts-Vision/psnap`
   - Security Advisory URL in `SECURITY.md`: `https://github.com/Projekts-Vision/psnap/security/advisories/new`
 

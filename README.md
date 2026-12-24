@@ -6,7 +6,7 @@
 
 <p align="center">
   <strong>Beyond screenshots.</strong><br />
-  A free, open-source, local-first visual capture studio for Chromium browsers by <a href="https://github.com/Projekts-Vision">Projekts Vision</a>.
+  A free, open-source, local-first visual capture studio for Chromium browsers by <a href="https://projektsvision.com/">Projekts Vision</a>.
 </p>
 
 <p align="center">
@@ -14,15 +14,16 @@
   <a href="https://github.com/Projekts-Vision/psnap/actions/workflows/security.yml"><img src="https://github.com/Projekts-Vision/psnap/actions/workflows/security.yml/badge.svg" alt="Security audit status" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-B9A6FF?style=flat-square" alt="MIT License" /></a>
   <a href="docs/permissions/permissions.md"><img src="https://img.shields.io/badge/Chrome-Manifest%20V3-34D399?style=flat-square" alt="Chrome Manifest V3" /></a>
-  <a href="PRIVACY.md"><img src="https://img.shields.io/badge/telemetry-zero-0c0c11?style=flat-square" alt="Zero telemetry" /></a>
+  <a href="https://projektsvision.com/products/p-snap/privacy"><img src="https://img.shields.io/badge/telemetry-zero-0c0c11?style=flat-square" alt="Zero telemetry" /></a>
 </p>
 
 <p align="center">
+  <a href="https://projektsvision.com/products/p-snap">Website</a> &middot;
   <a href="#visual-showcase">Showcase</a> &middot;
   <a href="#core-capabilities">Features</a> &middot;
   <a href="#installation">Install</a> &middot;
   <a href="#development">Development</a> &middot;
-  <a href="#privacy--permissions">Privacy &amp; Permissions</a> &middot;
+  <a href="https://projektsvision.com/products/p-snap/privacy">Privacy Policy</a> &middot;
   <a href="CONTRIBUTING.md">Contributing</a>
 </p>
 
@@ -196,11 +197,12 @@ All captures, redactions, compositions, and backups remain strictly on your devi
 
 _\*Chrome Manifest V3 prohibits `debugger` inside `optional_permissions`. P-Snap gates attachment behind an explicit in-app **Enable CDP Viewport Emulation** toggle in Settings, displays Chrome's native debugging infobar while attached, and detaches in `finally`._
 
-Read the complete [Privacy Policy](PRIVACY.md) and [Permission Reference](docs/permissions/permissions.md).
+Read the official [Privacy Policy](https://projektsvision.com/products/p-snap/privacy) ([repository copy](PRIVACY.md)) and [Permission Reference](docs/permissions/permissions.md).
 
 ## Documentation
 
-- [Product Site, Privacy Policy & 5 Tutorials](site/README.md) (`site/src/`, `site/src/privacy.html`, `site/src/tutorials/`)
+- [Official P-Snap Product Hub](https://projektsvision.com/products/p-snap) & [Privacy Policy](https://projektsvision.com/products/p-snap/privacy) (by [Projekts Vision](https://projektsvision.com/))
+- [Local Product Site & 5 Tutorials](site/README.md) (`site/src/`, `site/src/privacy.html`, `site/src/tutorials/`)
 - [Architecture Overview](docs/architecture/overview.md)
 - [Development Guide](docs/development/guide.md)
 - [Release Notes (v1.0.0)](docs/release/github/RELEASE_NOTES_v1.0.0.md)

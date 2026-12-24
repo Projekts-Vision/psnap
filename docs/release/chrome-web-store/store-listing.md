@@ -10,8 +10,8 @@
 - **Category:** Productivity → Tools (secondary option: Developer Tools)
 - **Language:** English
 - **Pricing:** Free, open source (MIT License)
-- **Website URL:** `https://projektsvision.com/products/p-snap/` _(deploy `site/dist/` before CWS submission)_
-- **Privacy Policy URL:** `https://projektsvision.com/products/p-snap/privacy` _(or `https://github.com/Projekts-Vision/psnap/blob/main/PRIVACY.md` until hosted page is live)_
+- **Website URL:** `https://projektsvision.com/products/p-snap` _(live)_
+- **Privacy Policy URL:** `https://projektsvision.com/products/p-snap/privacy` _(live)_
 - **Support / Repository URL:** `https://github.com/Projekts-Vision/psnap`
 
 ## Full Description
