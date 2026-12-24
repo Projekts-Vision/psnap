@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 824 1080" fill="none" role="img" aria-label="Generic tablet frame">
+  <title>Tablet Frame</title>
+  <!-- Generic symmetrical tablet shell with uniform bezel -->
+  <rect
+    x="2"
+    y="2"
+    width="820"
+    height="1076"
+    rx="38"
+    fill="var(--frame-body, #13131b)"
+    stroke="var(--frame-border, rgba(255,255,255,0.16))"
+    stroke-width="2"
+  />
+  <!-- Inner subtle rim -->
+  <rect
+    x="10"
+    y="10"
+    width="804"
+    height="1060"
+    rx="32"
+    stroke="var(--frame-border, rgba(255,255,255,0.06))"
+  />
+  <!-- Minimal front sensor dot -->
+  <circle cx="412" cy="18" r="3" fill="var(--frame-dot, #2b2b3a)" />
+  <!-- Viewport slot: x=28, y=28, width=768, height=1024 -->
+  <rect
+    id="viewport-slot"
+    x="28"
+    y="28"
+    width="768"
+    height="1024"
+    rx="12"
+    fill="var(--frame-viewport, #050507)"
+    stroke="var(--frame-border, rgba(255,255,255,0.08))"
+  />
+</svg>

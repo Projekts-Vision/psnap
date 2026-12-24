@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>P-Snap Fixture: Sticky Header</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: system-ui, sans-serif;
+        background: #101014;
+        color: #f4f4f8;
+      }
+      .fixed-top {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 64px;
+        z-index: 100;
+        background: #ff0055;
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 24px;
+        font-weight: 700;
+        border-bottom: 2px solid #ffffff;
+      }
+      .sticky-subnav {
+        position: sticky;
+        top: 64px;
+        height: 44px;
+        z-index: 90;
+        background: #0055ff;
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        padding: 0 24px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      .fixed-fab {
+        position: fixed;
+        right: 24px;
+        bottom: 24px;
+        width: 56px;
+        height: 56px;
+        z-index: 110;
+        border-radius: 28px;
+        background: #ffcc00;
+        color: #000000;
+        display: grid;
+        place-items: center;
+        font-weight: 800;
+        font-size: 12px;
+      }
+      main {
+        padding-top: 64px;
+      }
+      .band {
+        height: 480px;
+        padding: 32px 24px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        border-bottom: 2px solid #2c2c3a;
+      }
+      .band[data-even='true'] {
+        background: #171722;
+      }
+      .band[data-even='false'] {
+        background: #1f1f2e;
+      }
+      .band-tag {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 4px;
+        background: #34d399;
+        color: #051b11;
+        font-weight: 700;
+        font-size: 13px;
+        width: fit-content;
+      }
+      .band-marker {
+        font-family: ui-monospace, monospace;
+        font-size: 18px;
+      }
+      .end-cap {
+        height: 200px;
+        background: #12332a;
+        display: grid;
+        place-items: center;
+        font-size: 20px;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="fixed-top" data-testid="fixed-header">
+      <span>FIXED_HEADER_ONCE</span>
+      <span>64px</span>
+    </header>
+    <main>
+      <div class="band" data-even="true" data-testid="band-intro" style="height: 220px">
+        <span class="band-tag">INTRO_TOP</span>
+        <p class="band-marker">Y=64..284 — content before sticky subnav</p>
+      </div>
+      <nav class="sticky-subnav" data-testid="sticky-subnav" aria-label="Sticky sections">
+        <span>STICKY_SUBNAV_ONCE</span>
+        <span>44px</span>
+      </nav>
+      <section class="band" data-even="false" data-testid="band-1">
+        <span class="band-tag">SECTION_01</span><span class="band-marker">BLOCK_A</span>
+      </section>
+      <section class="band" data-even="true" data-testid="band-2">
+        <span class="band-tag">SECTION_02</span><span class="band-marker">BLOCK_B</span>
+      </section>
+      <section class="band" data-even="false" data-testid="band-3">
+        <span class="band-tag">SECTION_03</span><span class="band-marker">BLOCK_C</span>
+      </section>
+      <section class="band" data-even="true" data-testid="band-4">
+        <span class="band-tag">SECTION_04</span><span class="band-marker">BLOCK_D</span>
+      </section>
+      <section class="band" data-even="false" data-testid="band-5">
+        <span class="band-tag">SECTION_05</span><span class="band-marker">BLOCK_E</span>
+      </section>
+      <footer class="end-cap" data-testid="sticky-end">END_OF_STICKY_DOCUMENT</footer>
+    </main>
+    <div class="fixed-fab" data-testid="fixed-fab" aria-hidden="true">FAB</div>
+  </body>
+</html>

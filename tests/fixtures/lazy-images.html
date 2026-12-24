@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>P-Snap Fixture: Lazy Images</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 24px;
+        background: #0d0d13;
+        color: #f4f4f8;
+        font-family: system-ui, sans-serif;
+      }
+      .spacer {
+        height: 780px;
+        border: 1px dashed #33334a;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        color: #9a9aae;
+        margin-bottom: 24px;
+      }
+      .img-card {
+        margin-bottom: 64px;
+        padding: 16px;
+        border: 1px solid #2b2b3d;
+        border-radius: 10px;
+        background: #14141f;
+      }
+      .img-card img {
+        width: 480px;
+        height: 280px;
+        object-fit: cover;
+        display: block;
+        border-radius: 8px;
+        background: #2d1f1f;
+      }
+      .status {
+        font-family: ui-monospace, monospace;
+        font-size: 13px;
+        margin-top: 8px;
+        color: #34d399;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Lazy Image Loading Fixture</h1>
+    <div class="spacer">Scroll down to trigger loading="lazy" &amp; IntersectionObserver</div>
+    <article class="img-card" data-testid="lazy-card-1">
+      <img
+        loading="lazy"
+        src="./assets/hero-sample.png"
+        alt="Lazy hero image"
+        width="480"
+        height="280"
+        data-testid="lazy-img-1"
+      />
+      <div class="status" id="status-1">native lazy</div>
+    </article>
+    <div class="spacer">Middle spacer</div>
+    <article class="img-card" data-testid="lazy-card-2">
+      <img
+        id="io-img-1"
+        data-src="./assets/card-product-a.png"
+        alt="Observer card A"
+        width="480"
+        height="280"
+        data-testid="lazy-img-2"
+      />
+      <div class="status" id="status-2">waiting-for-intersection</div>
+    </article>
+    <div class="spacer">Bottom spacer</div>
+    <article class="img-card" data-testid="lazy-card-3">
+      <img
+        id="io-img-2"
+        data-src="./assets/card-product-b.png"
+        alt="Observer card B"
+        width="480"
+        height="280"
+        data-testid="lazy-img-3"
+      />
+      <div class="status" id="status-3">waiting-for-intersection</div>
+    </article>
+    <script>
+      const observer = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            const img = entry.target;
+            const src = img.getAttribute('data-src');
+            if (src && !img.getAttribute('src')) {
+              img.setAttribute('src', src);
+              img.dataset.loaded = 'true';
+              const status = img.parentElement.querySelector('.status');
+              if (status) status.textContent = 'loaded-via-observer';
+            }
+            observer.unobserve(img);
+          }
+        }
+      });
+      document.querySelectorAll('img[data-src]').forEach((img) => observer.observe(img));
+    </script>
+  </body>
+</html>

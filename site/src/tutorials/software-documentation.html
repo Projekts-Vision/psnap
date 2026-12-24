@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Software Documentation Tutorial — P-Snap</title>
+    <meta
+      name="description"
+      content="Create auto-numbered visual software guides in P-Snap Step Builder and export individual PNGs, combined sheets, offline PDF, or Markdown with assets ZIP."
+    />
+    <link
+      rel="canonical"
+      href="https://projektsvision.com/products/p-snap/tutorials/software-documentation.html"
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Software Documentation Tutorial — P-Snap" />
+    <meta
+      property="og:description"
+      content="Create auto-numbered visual software guides in P-Snap Step Builder and export individual PNGs, combined sheets, offline PDF, or Markdown with assets ZIP."
+    />
+    <meta
+      property="og:url"
+      content="https://projektsvision.com/products/p-snap/tutorials/software-documentation.html"
+    />
+    <meta
+      property="og:image"
+      content="https://projektsvision.com/products/p-snap/media/backdrops/hero-stage-dark.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#050507" />
+    <link rel="icon" href="../icons/p-snap-mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-link" href="../">
+          <img src="../icons/p-snap-mark.svg" alt="" width="28" height="28" aria-hidden="true" />
+          <span>P-Snap</span>
+        </a>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          data-nav-toggle
+        >
+          Menu
+        </button>
+        <nav id="primary-nav" class="site-nav" aria-label="Primary navigation" data-site-nav>
+          <a href="../#capture-modes">Capture modes</a>
+          <a href="../#studio-tools">Studio &amp; tools</a>
+          <a href="../#privacy">Privacy</a>
+          <a href="../#permissions">Permissions</a>
+          <a href="./" aria-current="page">Tutorials</a>
+          <a href="../#install">Build locally</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="read-shell">
+      <div class="container read-grid">
+        <aside class="read-sidebar" aria-label="Tutorial navigation">
+          <h2>Documentation</h2>
+          <ul class="read-nav">
+            <li><a href="./">Tutorials overview</a></li>
+            <li><a href="./full-page-capture.html">1. Full-Page Capture</a></li>
+            <li><a href="./scrollable-dashboards.html">2. Scrollable Dashboards</a></li>
+            <li><a href="./responsive-portfolios.html">3. Responsive Portfolios</a></li>
+            <li><a href="./secure-redaction.html">4. Secure Redaction</a></li>
+            <li>
+              <a href="./software-documentation.html" aria-current="page"
+                >5. Software Documentation</a
+              >
+            </li>
+          </ul>
+        </aside>
+
+        <article class="prose">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../">P-Snap</a>
+            <span aria-hidden="true">/</span>
+            <a href="./">Tutorials</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Software Documentation</span>
+          </nav>
+
+          <h1>Writing visual software docs with Step Builder</h1>
+          <p class="lead">
+            Step Builder reuses P-Snap's capture engine, Studio annotations, local Library, and
+            offline export pipeline so you can turn a multi-screen workflow into publishable
+            documentation in one local session.
+          </p>
+
+          <h2>Step-by-step workflow</h2>
+          <ol>
+            <li>
+              Start a <strong>Step Builder</strong> session from Studio or the Command Center.
+            </li>
+            <li>
+              Capture each screen using visible viewport, precision region, or smart element mode.
+              Every capture receives an automatic step number.
+            </li>
+            <li>
+              Add concise titles, action captions, and Studio callout annotations (numbered badges,
+              arrows, highlights, or Developer Lens CSS measurements).
+            </li>
+            <li>
+              Drag or reorder steps as your procedure evolves — Step Builder automatically renumbers
+              every step to keep references consistent.
+            </li>
+            <li>
+              Redact any test emails, tokens, or customer records using Privacy Shield opaque masks
+              before export.
+            </li>
+          </ol>
+
+          <h2>Export formats</h2>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Format</th>
+                  <th scope="col">Best used for</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Individual PNGs</td>
+                  <td>
+                    Uploading images into external wikis, pull requests, or slide decks with crisp
+                    lossless text.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Combined contact sheet</td>
+                  <td>Sharing an entire short procedure as one vertical summary image.</td>
+                </tr>
+                <tr>
+                  <td>Offline PDF</td>
+                  <td>
+                    Distributing self-contained onboarding SOPs or QA sign-off packets with zero
+                    cloud conversion.
+                  </td>
+                </tr>
+                <tr>
+                  <td>Markdown + <code>./assets/</code> ZIP</td>
+                  <td>
+                    Dropping version-controlled docs straight into a Git repository with working
+                    relative image paths.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>Pairing with Capture Recipes</h2>
+          <p>
+            For recurring release-note screenshots, define a declarative
+            <strong>Capture Recipe</strong> specifying the viewport preset, hidden selectors,
+            composition template, Brand Kit, and filename tokens such as
+            <code>{domain}-{mode}-{width}x{height}</code>. Recipes never run arbitrary JavaScript
+            and restore page state in guaranteed cleanup.
+          </p>
+
+          <nav class="tutorial-pager" aria-label="Tutorial pagination">
+            <a class="btn btn-secondary" href="./secure-redaction.html"
+              >Previous: Secure Redaction</a
+            >
+            <a class="btn btn-primary" href="./">All tutorials overview</a>
+          </nav>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-bottom">
+        <span>P-Snap documentation — self-hosted, zero telemetry.</span>
+        <span style="display: inline-flex; gap: 18px; flex-wrap: wrap">
+          <a href="../privacy.html">Privacy policy</a>
+          <a href="../">Return to P-Snap overview</a>
+        </span>
+      </div>
+    </footer>
+    <script src="../app.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>P-Snap Fixture: Animated Page</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 32px;
+        background: #0c0c11;
+        color: #f4f4f8;
+        font-family: system-ui, sans-serif;
+      }
+      .stage {
+        display: grid;
+        grid-template-columns: repeat(3, 180px);
+        gap: 24px;
+        margin-top: 24px;
+      }
+      .card {
+        width: 180px;
+        height: 180px;
+        background: #161622;
+        border: 1px solid #2b2b3d;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+      }
+      .spinner {
+        width: 64px;
+        height: 64px;
+        background: #b9a6ff;
+        animation: spin 1.2s linear infinite;
+      }
+      .pulse {
+        width: 64px;
+        height: 64px;
+        border-radius: 32px;
+        background: #34d399;
+        animation: pulse 0.9s ease-in-out infinite alternate;
+      }
+      .slider-track {
+        width: 120px;
+        height: 16px;
+        background: #262638;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      .slider-bar {
+        width: 40px;
+        height: 16px;
+        background: #fbbf24;
+        animation: slide 1.1s ease-in-out infinite alternate;
+      }
+      @keyframes spin {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes pulse {
+        from {
+          transform: scale(0.6);
+          opacity: 0.4;
+        }
+        to {
+          transform: scale(1.1);
+          opacity: 1;
+        }
+      }
+      @keyframes slide {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(80px);
+        }
+      }
+      .counter {
+        margin-top: 20px;
+        font-family: ui-monospace, monospace;
+        font-size: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Animated Page Fixture</h1>
+    <p>Tests freezeAnimations clean-capture handling and deterministic restoration.</p>
+    <div class="stage">
+      <div class="card"><div class="spinner" data-testid="anim-spinner"></div></div>
+      <div class="card"><div class="pulse" data-testid="anim-pulse"></div></div>
+      <div class="card">
+        <div class="slider-track"><div class="slider-bar" data-testid="anim-slider"></div></div>
+      </div>
+    </div>
+    <div class="counter" id="raf-counter" data-testid="raf-counter">frame=0</div>
+    <script>
+      let frame = 0;
+      const el = document.getElementById('raf-counter');
+      function tick() {
+        frame += 1;
+        el.textContent = `frame=${frame}`;
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "note": "Locked coverage floors rounded down (Math.floor) from verified Phase 08 full-repo run. Never lower gates to pass CI.",
+  "coverage": {
+    "lines": 82,
+    "branches": 71,
+    "functions": 76,
+    "statements": 82
+  },
+  "bundle": {
+    "maxTotalBytes": 6291456,
+    "maxSingleJsBytes": 1258291
+  },
+  "duplication": {
+    "maxDuplicateBlocks": 25
+  },
+  "files": {
+    "maxSourceFiles": 400,
+    "maxLinesReview": 400
+  }
+}

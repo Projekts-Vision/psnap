@@ -1,0 +1,51 @@
+name: Security
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  schedule:
+    - cron: '0 6 * * 1'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: security-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit-and-policy:
+    name: Dependency Audit, Permissions & Licenses
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Locked install
+        run: pnpm install --frozen-lockfile
+
+      - name: Audit runtime & dev dependencies (high/critical)
+        run: pnpm audit --audit-level=high
+
+      - name: Verify dependency licenses
+        run: pnpm verify:licenses
+
+      - name: Verify manifest permissions against allowlist
+        run: pnpm verify:permissions
+
+      - name: Run aggregate static security checks
+        run: pnpm verify:architecture

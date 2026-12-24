@@ -1,0 +1,23 @@
+# Dependencies & lockfile
+node_modules/
+.pnpm-store/
+pnpm-lock.yaml
+
+# Build outputs
+.wxt/
+.output/
+dist/
+site/dist/
+release-artifacts/
+*.zip
+
+# Testing & coverage
+coverage/
+coverage-*/
+playwright-report/
+test-results/
+test-results-*/
+blob-report/
+
+# Immutable copied spec
+docs/PRODUCT_SPEC.md

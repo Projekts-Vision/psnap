@@ -1,0 +1,32 @@
+export {
+  DEFAULT_MAX_CANVAS_SIDE,
+  DEFAULT_MAX_CHUNK_BYTES,
+  DEFAULT_MAX_TOTAL_PIXELS,
+  estimateRgbaBytes,
+  intersectRects,
+  planStitch,
+  planViewportCrop,
+  type ChunkSlice,
+  type PlannedTile,
+  type PlannerDimensions,
+  type PlannerRect,
+  type StitchPlan,
+  type StitchPlanWarning,
+  type TileChunkDrawOp,
+  type TilePlanOptions,
+} from './StitchPlanner';
+
+export {
+  assembleTiles,
+  blitRgba,
+  cropFrame,
+  type AssembleOptions,
+  type AssembledChunk,
+  type AssembledResult,
+  type CanvasFactory,
+  type CanvasLike,
+  type CanvasLikeContext2D,
+  type CapturedTile,
+  type RgbaBuffer,
+  type TileFrameSource,
+} from './TileAssembler';

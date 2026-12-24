@@ -1,0 +1,1062 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>P-Snap — Local-First Visual Capture Studio for Chromium</title>
+    <meta
+      name="description"
+      content="P-Snap is a free, open-source, local-first visual capture studio for your browser. Capture websites, build composed visuals, redact sensitive information, and organize screenshots on your device."
+    />
+    <link rel="canonical" href="https://projektsvision.com/products/p-snap/" />
+    <meta name="theme-color" content="#050507" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="P-Snap — Beyond screenshots" />
+    <meta
+      property="og:description"
+      content="Free, open-source, local-first visual capture studio for Chromium browsers. Eight capture modes, Studio editor, Privacy Shield, Responsive Showcase, and Step Builder with zero telemetry."
+    />
+    <meta property="og:url" content="https://projektsvision.com/products/p-snap/" />
+    <meta
+      property="og:image"
+      content="https://projektsvision.com/products/p-snap/media/quick-preview-live.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="P-Snap — Beyond screenshots" />
+    <meta
+      name="twitter:description"
+      content="Capture websites, build professional compositions, protect sensitive information, and organize screenshots entirely on your device."
+    />
+    <link rel="icon" href="./icons/p-snap-mark.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icons/icon-128.png" />
+    <link rel="stylesheet" href="./styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "P-Snap",
+        "alternateName": "P-Snap — Beyond screenshots",
+        "applicationCategory": "BrowserApplication",
+        "operatingSystem": "Chrome, Chromium (Manifest V3)",
+        "description": "Free, open-source, local-first visual capture studio for Chromium browsers. Capture pages, compose layered visuals, permanently redact sensitive regions, and organize assets locally with zero accounts or telemetry.",
+        "url": "https://projektsvision.com/products/p-snap/",
+        "codeRepository": "https://github.com/Projekts-Vision/psnap",
+        "license": "https://opensource.org/licenses/MIT",
+        "softwareVersion": "1.0.0",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "publisher": {
+          "@type": "Organization",
+          "name": "Projekts Vision"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-link" href="./" aria-current="page">
+          <img src="./icons/p-snap-mark.svg" alt="" width="28" height="28" aria-hidden="true" />
+          <span>P-Snap</span>
+        </a>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          data-nav-toggle
+        >
+          Menu
+        </button>
+        <nav id="primary-nav" class="site-nav" aria-label="Primary navigation" data-site-nav>
+          <a href="#capture-modes">Capture modes</a>
+          <a href="#studio-tools">Studio &amp; tools</a>
+          <a href="#privacy">Privacy</a>
+          <a href="#permissions">Permissions</a>
+          <a href="./tutorials/">Tutorials</a>
+          <a href="#install">Build locally</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <section class="hero" aria-labelledby="hero-heading">
+        <img
+          class="hero-backdrop"
+          src="./media/backdrops/hero-stage-dark.png"
+          alt=""
+          aria-hidden="true"
+          width="1920"
+          height="1080"
+        />
+        <div class="container hero-inner">
+          <div class="hero-copy">
+            <h1 id="hero-heading">Capture anything. Create something extraordinary.</h1>
+            <p class="lead">
+              P-Snap is a free, open-source visual capture studio for your browser. Capture
+              websites, auto-copy instantly, annotate in a floating Quick Preview, build
+              professional compositions, protect sensitive information and organize screenshots
+              entirely on your device.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#install">Build P-Snap locally</a>
+              <a class="btn btn-secondary" href="./tutorials/">Read the 5 tutorials</a>
+              <a class="btn btn-secondary" href="#showcase">View interface gallery</a>
+            </div>
+            <ul class="hero-facts" aria-label="Core commitments">
+              <li>
+                <svg
+                  class="icon icon-ok"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.65"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+                <span>Local-first IndexedDB storage</span>
+              </li>
+              <li>
+                <svg
+                  class="icon icon-ok"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.65"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="m4.9 4.9 14.2 14.2" />
+                </svg>
+                <span>No accounts, ads, or telemetry</span>
+              </li>
+              <li>
+                <svg
+                  class="icon icon-ok"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.65"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M8 3H5a2 2 0 0 0-2 2v3" />
+                  <path d="M16 3h3a2 2 0 0 1 2 2v3" />
+                  <path d="M8 21H5a2 2 0 0 1-2-2v-3" />
+                  <path d="M16 21h3a2 2 0 0 0 2-2v-3" />
+                </svg>
+                <span>Manifest V3 &amp; MIT open source</span>
+              </li>
+            </ul>
+          </div>
+
+          <figure class="stage-frame" data-slot="quick-preview">
+            <img
+              src="./media/quick-preview-live.png"
+              alt="Floating P-Snap Quick Preview mini-annotator live over the daylight Northstar Ledger billing app showing Copied to clipboard status, Draw, Rect, Arrow, Highlight, and Blur tools, and live redaction blur."
+              width="2560"
+              height="1600"
+            />
+            <figcaption class="shot-caption">
+              <strong>Floating Quick Preview &amp; Auto-Copy</strong>
+              <span
+                >Real Chromium capture — annotate with 5 tools, copy, download, or open in
+                Studio</span
+              >
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="section" id="capture-modes" aria-labelledby="capture-heading">
+        <div class="container">
+          <div class="section-header">
+            <h2 id="capture-heading">Eight capture modes built on native browser rendering</h2>
+            <p>
+              Every strategy uses actual rendered pixels from Chromium instead of reconstructing DOM
+              nodes. Overlays never appear in output, and temporary page changes restore inside
+              guaranteed cleanup paths.
+            </p>
+          </div>
+
+          <div class="grid grid-4">
+            <article class="card">
+              <div class="card-head">
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.65"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="3" y="4" width="18" height="14" rx="2" />
+                  <path d="M3 9h18" />
+                </svg>
+                <h3>Visible viewport</h3>
+              </div>
+              <p>
+                Actual zoom and DPR capture with immediate or delayed countdown, routed to Studio,
+                Library, file, or clipboard.
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.65"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="5" y="2" width="14" height="20" rx="2" />
+                  <path d="M9 7h6M9 12h6M9 17h4" />
+                </svg>
+                <h3>Full page</h3>
+              </div>
+              <p>
+                Scroll-and-stitch capture with sticky header handling, lazy-image settling, scroll
+                restoration, and tall-page tiling.
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.65"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M6 2v4M2 6h4M18 2v4M22 6h-4M6 22v-4M2 18h4M18 22v-4M22 18h-4" />
+                  <rect x="6" y="6" width="12" height="12" rx="1" />
+                </svg>
+                <h3>Precision region</h3>
+              </div>
+              <p>
+                Shadow DOM overlay with 8 handles, ratio lock, numeric sizes, magnifier, snapping,
+                and arrow-key nudging.
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.65"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="m4 4 7 16 2.5-6.5L20 11 4 4z" />
+                </svg>
+                <h3>Smart element</h3>
+              </div>
+              <p>
+                Hover selection with parent/child hierarchy traversal, scroll-into-view, and region
+                fallback for cross-origin frames.
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.65"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <path d="M3 9h18M9 9v12M15 9v12" />
+                </svg>
+                <h3>Scrollable container</h3>
+              </div>
+              <p>
+                Captures nested vertical and horizontal overflow panels including tables, Kanban
+                boards, dashboards, and chats.
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.65"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="2" y="4" width="14" height="12" rx="2" />
+                  <rect x="14" y="10" width="8" height="10" rx="1.5" />
+                </svg>
+                <h3>Custom viewport</h3>
+              </div>
+              <p>
+                Renders real CSS dimensions and DPR via user-toggled CDP debugger emulation instead
+                of upscaling a flat raster.
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.65"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="3" y="3" width="8" height="8" rx="1" />
+                  <rect x="13" y="13" width="8" height="8" rx="1" />
+                  <path d="M13 5h5v5M11 19H6v-5" />
+                </svg>
+                <h3>Multiple regions</h3>
+              </div>
+              <p>
+                Collect multiple areas during a single pass, then export them individually or
+                arrange them inside Studio.
+              </p>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <svg
+                  class="icon"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.65"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="2" y="5" width="11" height="10" rx="1.5" />
+                  <rect x="15" y="7" width="7" height="12" rx="1.5" />
+                </svg>
+                <h3>Responsive orchestration</h3>
+              </div>
+              <p>
+                Capture multiple viewport presets in sequence and assemble editable layered
+                compositions automatically.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="showcase" aria-labelledby="showcase-heading">
+        <div class="container">
+          <div class="section-header">
+            <h2 id="showcase-heading">Real interface screenshot gallery</h2>
+            <p>
+              Every image below is a real 2&times; DPR Playwright capture from the built P-Snap
+              Manifest V3 extension running in Chromium. Filter by surface to inspect each
+              workspace.
+            </p>
+          </div>
+
+          <div class="tabs-row" role="group" aria-label="Filter interface gallery">
+            <button class="tab-btn" type="button" aria-pressed="true" data-gallery-filter="all">
+              All surfaces
+            </button>
+            <button
+              class="tab-btn"
+              type="button"
+              aria-pressed="false"
+              data-gallery-filter="capture"
+            >
+              Capture &amp; popup
+            </button>
+            <button
+              class="tab-btn"
+              type="button"
+              aria-pressed="false"
+              data-gallery-filter="editing"
+            >
+              Studio &amp; tools
+            </button>
+            <button
+              class="tab-btn"
+              type="button"
+              aria-pressed="false"
+              data-gallery-filter="workspace"
+            >
+              Library &amp; settings
+            </button>
+          </div>
+
+          <div class="grid grid-3">
+            <figure class="card" data-gallery-group="capture" data-slot="popup-dark">
+              <div class="shot-img-wrap shot-img-wrap--portrait">
+                <img
+                  src="./media/popup-dark.png"
+                  alt="P-Snap Quick Capture popup in obsidian dark theme showing Projekts-P mark, Auto-copy ON pill, capture mode tiles, More options, and recent thumbnails."
+                  width="808"
+                  height="1486"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption class="shot-caption">
+                <strong>Quick Capture Popup (Dark)</strong>
+                <span>Auto-copy ON, shortcuts, and recent thumbnails</span>
+              </figcaption>
+            </figure>
+
+            <figure class="card" data-gallery-group="capture" data-slot="popup-light">
+              <div class="shot-img-wrap shot-img-wrap--portrait">
+                <img
+                  src="./media/popup-light.png"
+                  alt="P-Snap Quick Capture popup in accessible daylight light theme with matching controls."
+                  width="808"
+                  height="1486"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption class="shot-caption">
+                <strong>Quick Capture Popup (Light)</strong>
+                <span>Daylight theme with matching AA contrast</span>
+              </figcaption>
+            </figure>
+
+            <figure class="card" data-gallery-group="editing" data-slot="studio-dark">
+              <div class="shot-img-wrap">
+                <img
+                  src="./media/studio-dark.png"
+                  alt="P-Snap Studio editor in obsidian dark theme showing the Projekts-P mark, compact drawer buttons, Copy PNG action, and framed web capture."
+                  width="2560"
+                  height="1600"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption class="shot-caption">
+                <strong>Studio Editor (Dark)</strong>
+                <span>Non-destructive Canvas2D layers and Copy PNG</span>
+              </figcaption>
+            </figure>
+
+            <figure class="card" data-gallery-group="editing" data-slot="studio-light">
+              <div class="shot-img-wrap">
+                <img
+                  src="./media/studio-light.png"
+                  alt="P-Snap Studio editor in daylight light theme with full tool rail and inspector controls."
+                  width="2560"
+                  height="1600"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption class="shot-caption">
+                <strong>Studio Editor (Light)</strong>
+                <span>Accessible light workspace with identical tools</span>
+              </figcaption>
+            </figure>
+
+            <figure class="card" data-gallery-group="editing" data-slot="privacy-shield">
+              <div class="shot-img-wrap">
+                <img
+                  src="./media/privacy-shield-dark.png"
+                  alt="P-Snap compact Privacy Shield drawer inside Studio showing local detection review and permanent sanitization."
+                  width="2560"
+                  height="1600"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption class="shot-caption">
+                <strong>Privacy Shield</strong>
+                <span>Local detection review and opaque sanitization</span>
+              </figcaption>
+            </figure>
+
+            <figure class="card" data-gallery-group="editing" data-slot="responsive-showcase">
+              <div class="shot-img-wrap">
+                <img
+                  src="./media/responsive-showcase-dark.png"
+                  alt="P-Snap Responsive Showcase drawer showing all six editable multi-device layout templates."
+                  width="2560"
+                  height="1600"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption class="shot-caption">
+                <strong>Responsive Showcase</strong>
+                <span>Six editable multi-device frame templates</span>
+              </figcaption>
+            </figure>
+
+            <figure class="card" data-gallery-group="editing" data-slot="before-after">
+              <div class="shot-img-wrap">
+                <img
+                  src="./media/before-after-dark.png"
+                  alt="P-Snap Before and After comparison drawer in Studio with split slider and pixel-difference options."
+                  width="2560"
+                  height="1600"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption class="shot-caption">
+                <strong>Before &amp; After</strong>
+                <span>Split slider and pixel-difference overlay</span>
+              </figcaption>
+            </figure>
+
+            <figure class="card" data-gallery-group="editing" data-slot="step-builder">
+              <div class="shot-img-wrap">
+                <img
+                  src="./media/step-builder-dark.png"
+                  alt="P-Snap Step Builder documentation drawer with auto-numbered steps and PNG, PDF, and Markdown export options."
+                  width="2560"
+                  height="1600"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption class="shot-caption">
+                <strong>Step Builder</strong>
+                <span>Auto-numbered guides, PDF, and Markdown export</span>
+              </figcaption>
+            </figure>
+
+            <figure class="card" data-gallery-group="workspace" data-slot="library-dark">
+              <div class="shot-img-wrap">
+                <img
+                  src="./media/library-dark.png"
+                  alt="P-Snap Local Library in dark theme with tab counts, one-click Copy PNG quick actions, and storage usage meter."
+                  width="2560"
+                  height="1600"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption class="shot-caption">
+                <strong>Local Library (Dark)</strong>
+                <span>Tab counts, Copy PNG, backups, and storage meter</span>
+              </figcaption>
+            </figure>
+
+            <figure class="card" data-gallery-group="workspace" data-slot="library-light">
+              <div class="shot-img-wrap">
+                <img
+                  src="./media/library-light.png"
+                  alt="P-Snap Local Library in accessible daylight light theme showing clean contrast and grid layout."
+                  width="2560"
+                  height="1600"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption class="shot-caption">
+                <strong>Local Library (Light)</strong>
+                <span>Accessible daylight theme with matching controls</span>
+              </figcaption>
+            </figure>
+
+            <figure class="card" data-gallery-group="workspace" data-slot="settings">
+              <div class="shot-img-wrap">
+                <img
+                  src="./media/settings-dark.png"
+                  alt="P-Snap Settings page featuring After Capture auto-copy defaults, theme, shortcuts, privacy, storage budget, and permissions."
+                  width="2560"
+                  height="1600"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption class="shot-caption">
+                <strong>Settings</strong>
+                <span>After Capture defaults, theme, and permissions</span>
+              </figcaption>
+            </figure>
+
+            <figure class="card" data-gallery-group="workspace" data-slot="command-center">
+              <div class="shot-img-wrap">
+                <img
+                  src="./media/command-center-dark.png"
+                  alt="P-Snap Command Center fuzzy search palette listing keyboard-accessible capture, editing, and workspace actions."
+                  width="2560"
+                  height="1600"
+                  loading="lazy"
+                />
+              </div>
+              <figcaption class="shot-caption">
+                <strong>Command Center</strong>
+                <span>Keyboard-driven fuzzy action search</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="studio-tools" aria-labelledby="tools-heading">
+        <div class="container">
+          <div class="section-header">
+            <h2 id="tools-heading">Studio editor and signature workflows</h2>
+            <p>
+              Every tool operates locally against versioned schemas without Fabric.js, Konva, cloud
+              services, or forced watermarks.
+            </p>
+          </div>
+
+          <div class="grid grid-3">
+            <article class="card">
+              <h3>Auto-copy &amp; Quick Preview</h3>
+              <p>
+                Captures default to a floating Shadow-DOM Quick Preview card with optional Auto-copy
+                to clipboard. Annotate fast with Draw, Rectangle, Arrow, Highlight, and Blur, then
+                Copy, Download, or Open in Studio with editable layers intact.
+              </p>
+            </article>
+
+            <article class="card">
+              <h3>Non-destructive Studio</h3>
+              <p>
+                Separate original asset blobs from document state. Layer images, text, shapes,
+                frames, redactions, and groups with solid, gradient, transparent, texture, or local
+                image backgrounds and 12 annotation types.
+              </p>
+            </article>
+
+            <article class="card">
+              <h3>Privacy Shield</h3>
+              <p>
+                Deterministic local DOM matching for emails, phone numbers, Luhn-checked payment
+                patterns, IPv4/IPv6 addresses, form fields, and custom rules. Permanent sanitization
+                writes a new raster with original sensitive pixels removed.
+              </p>
+            </article>
+
+            <article class="card">
+              <h3>Developer Lens</h3>
+              <p>
+                Inspect computed dimensions, spacing, border radius, typography, colors, and WCAG
+                contrast ratios without opening heavy DevTools panels. Copy clean CSS snippets
+                directly to the clipboard.
+              </p>
+            </article>
+
+            <article class="card">
+              <h3>Responsive Showcase</h3>
+              <p>
+                Combine captures across <span class="tabular">25</span> built-in viewport presets
+                (Desktop, Mobile/tablet, Social, and Creative) using 6 templates: side-by-side,
+                overlapping, desktop/mobile, desktop/tablet/mobile, stacked, and freeform.
+              </p>
+            </article>
+
+            <article class="card">
+              <h3>Before &amp; After</h3>
+              <p>
+                Compare visual revisions using side-by-side, split slider, or opacity overlay modes
+                alongside a worker-computed pixel-difference pass with mismatch bounding boxes and
+                dimension mismatch warnings.
+              </p>
+            </article>
+
+            <article class="card">
+              <h3>Brand Kits</h3>
+              <p>
+                Save reusable palettes, gradients, logos, typography, frames, annotation styles,
+                canvas sizes, and filename rules across clients. Three fictional starter kits ship
+                locally with zero forced branding.
+              </p>
+            </article>
+
+            <article class="card">
+              <h3>Capture Recipes</h3>
+              <p>
+                Run declarative, Zod-validated workflows that apply viewport presets, temporary
+                selector hiding, composition templates, and export defaults — always restoring page
+                state in guaranteed cleanup.
+              </p>
+            </article>
+
+            <article class="card">
+              <h3>Step Builder</h3>
+              <p>
+                Capture sequential walkthrough screenshots with automatic numbering, drag
+                reordering, and captions. Export individual PNGs, a combined sheet, an offline PDF,
+                or Markdown plus an <code>./assets/</code> ZIP.
+              </p>
+            </article>
+
+            <article class="card">
+              <h3>Hardened .psnap backups</h3>
+              <p>
+                Export and restore projects, kits, presets, and recipes in versioned
+                <code>.psnap</code> ZIP archives validated against path traversal, decompression
+                bombs, spoofed MIME types, and SVG scripts.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="privacy" aria-labelledby="privacy-heading">
+        <div class="container">
+          <div class="section-header">
+            <h2 id="privacy-heading">Local-first privacy commitments</h2>
+            <p>
+              Your screenshots often contain internal tools, unreleased designs, or customer
+              details. P-Snap keeps every pixel and project record on your machine.
+            </p>
+          </div>
+
+          <div class="grid grid-2">
+            <div class="card">
+              <h3>Zero transmission by design</h3>
+              <p>
+                No sign-in walls, no advertising trackers, no analytics endpoints, and no remotely
+                hosted executable code. Fonts, icons, frames, and textures are bundled locally
+                inside the extension package.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Honest redaction limits</h3>
+              <p>
+                Blur and pixelation are visual effects, not secure redaction. Use opaque masks and
+                permanent sanitization before sharing. Optional local OCR
+                (<code>tesseract.js</code>/WASM) is deferred in v1.0, so text embedded only inside
+                raster images is not automatically detected.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Storage budgets without silent deletion</h3>
+              <p>
+                Choose 250 MB, 500 MB, 1 GB, 2 GB, or custom application budgets backed by
+                IndexedDB. P-Snap never silently deletes saved projects and warns before clearing
+                shared assets.
+              </p>
+            </div>
+            <div class="card">
+              <h3>Full ownership &amp; uninstall awareness</h3>
+              <p>
+                Export portable <code>.psnap</code> archives at any time. Clearing browser extension
+                data or uninstalling P-Snap permanently removes local IndexedDB records.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="permissions" aria-labelledby="permissions-heading">
+        <div class="container">
+          <div class="section-header">
+            <h2 id="permissions-heading">Transparent browser permissions</h2>
+            <p>
+              P-Snap requests no blanket <code>&lt;all_urls&gt;</code> host access. Each permission
+              maps directly to a documented local workflow.
+            </p>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Permission</th>
+                  <th scope="col">Requirement</th>
+                  <th scope="col">Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>activeTab</code></td>
+                  <td>Required</td>
+                  <td>
+                    Captures visible pixels and reads viewport metadata on the active tab only after
+                    you trigger an action.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>scripting</code></td>
+                  <td>Required</td>
+                  <td>
+                    Injects the temporary Shadow DOM overlay, element picker, scroll helpers, and
+                    cleanup restoration on demand.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>storage</code></td>
+                  <td>Required</td>
+                  <td>
+                    Stores lightweight user preferences in <code>chrome.storage.local</code> (large
+                    images live in IndexedDB).
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>downloads</code></td>
+                  <td>Required</td>
+                  <td>
+                    Saves exported PNG, JPEG, WebP, PDF, <code>.psnap</code>, and Markdown ZIP
+                    bundles locally.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>offscreen</code></td>
+                  <td>Required</td>
+                  <td>
+                    Runs stitching, encoding, thumbnail generation, pixel diffing, and redaction off
+                    the ephemeral service worker.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>clipboardWrite</code></td>
+                  <td>Required</td>
+                  <td>
+                    Copies captured images or Developer Lens CSS snippets when you click Copy.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>debugger</code></td>
+                  <td>Static (MV3)</td>
+                  <td>
+                    Required statically because Chrome MV3 disallows <code>debugger</code> in
+                    <code>optional_permissions</code>. Gated behind an explicit in-app &ldquo;Enable
+                    CDP Viewport Emulation&rdquo; toggle; never attaches automatically, shows
+                    Chrome&rsquo;s native debugging infobar, and detaches in <code>finally</code>.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="tutorials-preview" aria-labelledby="tutorials-heading">
+        <div class="container">
+          <div class="section-header">
+            <h2 id="tutorials-heading">Five step-by-step tutorials</h2>
+            <p>Focused Read-mode guides for common P-Snap workflows.</p>
+          </div>
+
+          <div class="grid grid-3">
+            <article class="card card-interactive">
+              <h3><a href="./tutorials/full-page-capture.html">Full-Page Capture</a></h3>
+              <p>
+                Handle sticky headers, lazy images, tall documents above 16,384 px, and clean scroll
+                restoration.
+              </p>
+            </article>
+            <article class="card card-interactive">
+              <h3><a href="./tutorials/scrollable-dashboards.html">Scrollable Dashboards</a></h3>
+              <p>
+                Capture nested tables, Kanban columns, and horizontal scroll panels without
+                clipping.
+              </p>
+            </article>
+            <article class="card card-interactive">
+              <h3><a href="./tutorials/responsive-portfolios.html">Responsive Portfolios</a></h3>
+              <p>
+                Orchestrate desktop, tablet, and mobile viewports into editable Studio Showcase
+                compositions.
+              </p>
+            </article>
+            <article class="card card-interactive">
+              <h3><a href="./tutorials/secure-redaction.html">Secure Redaction</a></h3>
+              <p>
+                Review Privacy Shield matches, apply opaque masks, and verify permanent pixel
+                sanitization.
+              </p>
+            </article>
+            <article class="card card-interactive">
+              <h3><a href="./tutorials/software-documentation.html">Software Documentation</a></h3>
+              <p>
+                Build auto-numbered guides with Step Builder and export PNGs, PDF, or Markdown +
+                assets ZIP.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="install" aria-labelledby="install-heading">
+        <div class="container">
+          <div class="section-header">
+            <h2 id="install-heading">Install and build from source</h2>
+            <p>
+              Requires Node.js <code>&gt;=20.19.0</code> (22 LTS recommended), pnpm
+              <code>&gt;=9.0.0</code>
+              (<code>pnpm@10.34.9</code>), and Chromium 116+. Local builds require zero accounts or
+              API keys.
+            </p>
+          </div>
+
+          <div class="code-panel">
+            <div class="code-panel-bar">
+              <span>Local build &amp; verification commands</span>
+              <button class="copy-btn" type="button" data-copy-target="install-cmd">
+                Copy commands
+              </button>
+            </div>
+            <pre><code id="install-cmd">git clone https://github.com/Projekts-Vision/psnap.git
+cd psnap
+pnpm install --frozen-lockfile
+pnpm verify
+pnpm build
+pnpm zip</code></pre>
+          </div>
+
+          <p class="small muted" style="margin-top: 16px">
+            After building, open <code>chrome://extensions</code>, enable Developer mode, select
+            Load unpacked, and choose <code>.output/chrome-mv3/</code>.
+          </p>
+        </div>
+      </section>
+
+      <section class="section" id="faq" aria-labelledby="faq-heading">
+        <div class="container">
+          <div class="section-header">
+            <h2 id="faq-heading">Frequently asked questions</h2>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>Does P-Snap upload my screenshots or page URLs anywhere?</summary>
+              <div class="faq-body">
+                <p>
+                  No. Capture, editing, redaction, pixel diffing, and storage run locally in your
+                  browser using IndexedDB and <code>chrome.storage.local</code>. There is no
+                  required backend, account, or telemetry.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Why does P-Snap list the debugger permission in Manifest V3?</summary>
+              <div class="faq-body">
+                <p>
+                  Chrome Manifest V3 prohibits placing <code>debugger</code> in
+                  <code>optional_permissions</code>, so any extension supporting real viewport/DPR
+                  emulation must declare it statically. P-Snap never attaches
+                  <code>debugger</code> in the background or on unrelated tabs: it is gated behind
+                  the in-app <strong>Enable CDP Viewport Emulation</strong> toggle, displays
+                  Chrome&rsquo;s native debugging infobar while active, and detaches in
+                  <code>finally</code>. Visible viewport, full page, region, element, container,
+                  Studio, Library, and Privacy Shield all work without attaching.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Is blur or pixelation safe for removing sensitive information?</summary>
+              <div class="faq-body">
+                <p>
+                  No. Blur and pixelation are visual treatments only. For confidential material,
+                  apply opaque masks and run permanent sanitization in Privacy Shield so original
+                  sensitive pixels are replaced in the exported raster. Always review results
+                  manually, especially for text inside raster images.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Does P-Snap add a watermark to exported images?</summary>
+              <div class="faq-body">
+                <p>
+                  No. Exports never include mandatory company branding or watermarks. You can
+                  optionally add your own logo inside a custom Brand Kit.
+                </p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Why is local OCR not included in v1.0?</summary>
+              <div class="faq-body">
+                <p>
+                  Bundling <code>tesseract.js</code> and WASM models would add roughly 15 MB to the
+                  extension package. v1.0 prioritizes fast offline startup and deterministic DOM
+                  scanning while allowing manual opaque masking on any raster area.
+                </p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <a class="brand-link" href="./">
+              <img src="./icons/p-snap-mark.svg" alt="" width="24" height="24" aria-hidden="true" />
+              <span>P-Snap</span>
+            </a>
+            <p class="small muted" style="margin-top: 10px">
+              Beyond screenshots. Free, open-source, local-first visual capture studio by Projekts
+              Vision.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h2>Tutorials</h2>
+            <ul>
+              <li><a href="./tutorials/">All tutorials index</a></li>
+              <li><a href="./tutorials/full-page-capture.html">Full-page capture guide</a></li>
+              <li>
+                <a href="./tutorials/scrollable-dashboards.html">Scrollable dashboards guide</a>
+              </li>
+              <li>
+                <a href="./tutorials/responsive-portfolios.html">Responsive portfolios guide</a>
+              </li>
+              <li><a href="./tutorials/secure-redaction.html">Secure redaction guide</a></li>
+              <li>
+                <a href="./tutorials/software-documentation.html">Software documentation guide</a>
+              </li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h2>Project links</h2>
+            <ul>
+              <li><a href="./privacy.html">Privacy policy</a></li>
+              <li><a href="#permissions">Browser permissions table</a></li>
+              <li><a href="#install">Local build instructions</a></li>
+              <li><a href="./sitemap.xml">XML sitemap</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span
+            >MIT licensed open source by Projekts Vision. Brand marks &amp; names reserved.</span
+          >
+          <span
+            ><a href="https://github.com/Projekts-Vision/psnap" rel="noopener noreferrer"
+              >github.com/Projekts-Vision/psnap</a
+            ></span
+          >
+        </div>
+      </div>
+    </footer>
+
+    <div class="sr-only" aria-live="polite" data-copy-status></div>
+    <script src="./app.js" defer></script>
+  </body>
+</html>

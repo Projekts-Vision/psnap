@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Privacy Policy — P-Snap</title>
+    <meta
+      name="description"
+      content="P-Snap Privacy Policy: local-first architecture, zero accounts, zero ads, zero telemetry, transparent Manifest V3 permissions, permanent redaction limits, and uninstall behavior."
+    />
+    <link rel="canonical" href="https://projektsvision.com/products/p-snap/privacy" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Privacy Policy — P-Snap" />
+    <meta
+      property="og:description"
+      content="Everything in P-Snap stays on your device. Read the full local-only storage, permission, redaction, and uninstall privacy policy."
+    />
+    <meta property="og:url" content="https://projektsvision.com/products/p-snap/privacy" />
+    <meta
+      property="og:image"
+      content="https://projektsvision.com/products/p-snap/media/quick-preview-live.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#050507" />
+    <link rel="icon" href="./icons/p-snap-mark.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icons/icon-128.png" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-link" href="./">
+          <img src="./icons/p-snap-mark.svg" alt="" width="28" height="28" aria-hidden="true" />
+          <span>P-Snap</span>
+        </a>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          data-nav-toggle
+        >
+          Menu
+        </button>
+        <nav id="primary-nav" class="site-nav" aria-label="Primary navigation" data-site-nav>
+          <a href="./#capture-modes">Capture modes</a>
+          <a href="./#studio-tools">Studio &amp; tools</a>
+          <a href="./privacy.html" aria-current="page">Privacy</a>
+          <a href="./#permissions">Permissions</a>
+          <a href="./tutorials/">Tutorials</a>
+          <a href="./#install">Build locally</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="read-shell">
+      <div class="container">
+        <article class="prose">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="./">P-Snap</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Privacy Policy</span>
+          </nav>
+
+          <h1>Privacy Policy</h1>
+          <p class="lead">
+            <strong>Last updated:</strong> 2026-12-23 &middot; <strong>Publisher:</strong> Projekts
+            Vision &middot; <strong>Architecture:</strong> Local-first Manifest V3 extension.
+          </p>
+
+          <p>
+            P-Snap is engineered so your captures, annotations, redactions, and projects stay on
+            your device. This page matches <code>PRIVACY.md</code> and Chrome Web Store data-use
+            disclosures.
+          </p>
+
+          <h2>1. Zero collection, zero telemetry, zero accounts</h2>
+          <ul>
+            <li>P-Snap requires <strong>no account</strong>, sign-in, or subscription.</li>
+            <li>
+              P-Snap contains <strong>no ads</strong>, <strong>no analytics</strong>, and
+              <strong>no telemetry</strong>.
+            </li>
+            <li>
+              P-Snap makes <strong>zero automatic outbound network requests</strong> and never
+              uploads screenshots, page contents, URLs, titles, projects, brand kits, or recipes to
+              Projekts Vision or any third party.
+            </li>
+            <li>
+              P-Snap bundles all scripts, styles, fonts, icons, frames, and textures locally and
+              loads <strong>zero remotely hosted executable code</strong>.
+            </li>
+          </ul>
+
+          <h2>2. Browser permissions &amp; when they are used</h2>
+          <p>
+            P-Snap requests <strong>no blanket host permissions</strong> (no
+            <code>&lt;all_urls&gt;</code>, <code>*://*/*</code>, or
+            <code>optional_host_permissions</code>).
+          </p>
+
+          <div class="table-wrap" style="margin-bottom: 24px">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Permission</th>
+                  <th scope="col">Declaration</th>
+                  <th scope="col">Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>activeTab</code></td>
+                  <td>Required</td>
+                  <td>
+                    Read viewport dimensions and capture pixels only on the active tab after an
+                    explicit user action.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>scripting</code></td>
+                  <td>Required</td>
+                  <td>
+                    Inject the capture overlay, floating Quick Preview mini-annotator, element and
+                    container pickers, DOM scanners, and cleanup restoration on demand.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>storage</code></td>
+                  <td>Required</td>
+                  <td>
+                    Persist lightweight preferences (<code>autoCopyToClipboard</code>,
+                    <code>preferredCaptureDestination</code>, theme, budget), recent commands, and
+                    recovery metadata in <code>chrome.storage.local</code>.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>downloads</code></td>
+                  <td>Required</td>
+                  <td>
+                    Save exported PNG/JPEG/WebP, annotated Quick Preview PNGs, PDFs,
+                    <code>.psnap</code> backups, and Markdown ZIP bundles locally.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>offscreen</code></td>
+                  <td>Required</td>
+                  <td>
+                    Run stitching, encoding, thumbnails, pixel diffing, clipboard copy fallback, and
+                    permanent pixel sanitization off the ephemeral service worker.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>clipboardWrite</code></td>
+                  <td>Required</td>
+                  <td>
+                    Auto-copy captures when Auto-copy is enabled, or copy images and CSS snippets on
+                    explicit user action.
+                  </td>
+                </tr>
+                <tr>
+                  <td><code>debugger</code></td>
+                  <td>Static (MV3)*</td>
+                  <td>
+                    Attach Chrome DevTools Protocol only when you enable the in-app
+                    <strong>Enable CDP Viewport Emulation</strong> toggle in Settings and run a
+                    Custom Viewport or Responsive Showcase capture. Chrome shows its native
+                    debugging infobar while attached, and P-Snap detaches in <code>finally</code>.
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="small muted">
+            *Chrome Manifest V3 prohibits declaring <code>debugger</code> inside
+            <code>optional_permissions</code>; it must be declared statically. Core capture modes
+            work without attaching.
+          </p>
+
+          <h2>3. Local data storage</h2>
+          <ul>
+            <li>
+              <strong>IndexedDB (via Dexie):</strong> Stores original image blobs, thumbnails,
+              capture metadata (including source URL and title for local Library grouping), Studio
+              projects, collections, presets, Brand Kits, Capture Recipes, and job state records
+              strictly in your browser profile.
+            </li>
+            <li>
+              <strong><code>chrome.storage.local</code>:</strong> Stores lightweight preferences
+              only — large binary images are never written here.
+            </li>
+            <li><strong>No cloud sync:</strong> Data stays strictly local to this browser.</li>
+          </ul>
+
+          <h2>4. Redaction &amp; Privacy Shield limitations</h2>
+          <ul>
+            <li>
+              Privacy Shield scans DOM text locally for emails, phone numbers, Luhn-checked payment
+              patterns, IPv4/IPv6 addresses, form fields, and user-defined patterns. Automated
+              detection never guarantees 100% completeness.
+            </li>
+            <li>
+              <strong>Blur and pixelation are visual effects, not secure redaction.</strong> Use
+              opaque masks and <strong>permanent sanitization</strong> when removing confidential
+              information.
+            </li>
+            <li>
+              Permanent sanitization writes a new flattened raster with original sensitive pixels
+              overwritten and deletes stale unsanitized thumbnails.
+            </li>
+            <li>
+              Optional local OCR (<code>tesseract.js</code>/WASM) is excluded in v1.0, so text
+              embedded purely inside raster images is not automatically detected.
+            </li>
+          </ul>
+
+          <h2>5. Logging hygiene</h2>
+          <p>
+            Diagnostic logs pass through a redacting logger that strips raw image bytes, page text,
+            and URL query parameters or tokens.
+          </p>
+
+          <h2>6. Deleting data &amp; uninstall behavior</h2>
+          <p>
+            Delete individual captures, projects, Brand Kits, presets, or recipes inside Library and
+            Settings. Safe garbage collection removes only unreferenced temporary artifacts and
+            regenerable caches without silently deleting saved projects.
+          </p>
+          <p>
+            <strong
+              >Clearing browser/extension data or uninstalling P-Snap permanently removes all local
+              IndexedDB projects and preferences.</strong
+            >
+            Export <code>.psnap</code>
+            backup archives before uninstalling or switching devices.
+          </p>
+
+          <h2>7. Website privacy</h2>
+          <p>
+            This product and documentation site uses self-hosted fonts and local assets only, with
+            zero tracking cookies, zero analytics scripts, and zero third-party CDN requests.
+          </p>
+
+          <h2>8. Contact &amp; updates</h2>
+          <p>
+            For privacy questions, policy updates, or security advisories, open an issue or private
+            advisory at
+            <a href="https://github.com/Projekts-Vision/psnap" rel="noopener noreferrer"
+              >github.com/Projekts-Vision/psnap</a
+            >.
+          </p>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-bottom">
+        <span>P-Snap privacy policy — zero telemetry, zero accounts, local-first storage.</span>
+        <a href="./">Return to P-Snap overview</a>
+      </div>
+    </footer>
+    <script src="./app.js" defer></script>
+  </body>
+</html>

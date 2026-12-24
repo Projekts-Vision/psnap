@@ -1,0 +1,13 @@
+{
+  "name": "@p-snap/site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Self-contained local product landing page and tutorials for P-Snap (zero external runtime dependencies).",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/build.mjs && node scripts/serve.mjs"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}

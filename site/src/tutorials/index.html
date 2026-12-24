@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tutorials — P-Snap Documentation</title>
+    <meta
+      name="description"
+      content="Read-mode tutorials for P-Snap: full-page capture, scrollable dashboards, responsive portfolios, secure redaction, and software documentation with Step Builder."
+    />
+    <link rel="canonical" href="https://projektsvision.com/products/p-snap/tutorials/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Tutorials — P-Snap Documentation" />
+    <meta
+      property="og:description"
+      content="Read-mode tutorials for P-Snap: full-page capture, scrollable dashboards, responsive portfolios, secure redaction, and software documentation with Step Builder."
+    />
+    <meta property="og:url" content="https://projektsvision.com/products/p-snap/tutorials/" />
+    <meta
+      property="og:image"
+      content="https://projektsvision.com/products/p-snap/media/backdrops/hero-stage-dark.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#050507" />
+    <link rel="icon" href="../icons/p-snap-mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-link" href="../">
+          <img src="../icons/p-snap-mark.svg" alt="" width="28" height="28" aria-hidden="true" />
+          <span>P-Snap</span>
+        </a>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          data-nav-toggle
+        >
+          Menu
+        </button>
+        <nav id="primary-nav" class="site-nav" aria-label="Primary navigation" data-site-nav>
+          <a href="../#capture-modes">Capture modes</a>
+          <a href="../#studio-tools">Studio &amp; tools</a>
+          <a href="../#privacy">Privacy</a>
+          <a href="../#permissions">Permissions</a>
+          <a href="./" aria-current="page">Tutorials</a>
+          <a href="../#install">Build locally</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="read-shell">
+      <div class="container read-grid">
+        <aside class="read-sidebar" aria-label="Tutorial navigation">
+          <h2>Documentation</h2>
+          <ul class="read-nav">
+            <li><a href="./" aria-current="page">Tutorials overview</a></li>
+            <li><a href="./full-page-capture.html">1. Full-Page Capture</a></li>
+            <li><a href="./scrollable-dashboards.html">2. Scrollable Dashboards</a></li>
+            <li><a href="./responsive-portfolios.html">3. Responsive Portfolios</a></li>
+            <li><a href="./secure-redaction.html">4. Secure Redaction</a></li>
+            <li><a href="./software-documentation.html">5. Software Documentation</a></li>
+          </ul>
+        </aside>
+
+        <article class="prose">
+          <h1>P-Snap tutorials</h1>
+          <p class="lead">
+            Practical, offline-friendly guides covering P-Snap's core capture, redaction,
+            composition, and documentation workflows. Every guide maps to implemented Manifest V3
+            features.
+          </p>
+
+          <div class="grid grid-2" style="margin-top: 28px">
+            <article class="card card-interactive">
+              <h2><a href="./full-page-capture.html">1. Full-Page Capture</a></h2>
+              <p>
+                Capture long pages cleanly with sticky-header suppression, lazy-image settling,
+                tall-document tiling above 16,384 px, and guaranteed scroll restoration.
+              </p>
+            </article>
+
+            <article class="card card-interactive">
+              <h2><a href="./scrollable-dashboards.html">2. Scrollable Dashboards</a></h2>
+              <p>
+                Extract nested vertical and horizontal containers such as data tables, Kanban
+                boards, CRM pipelines, and modal panels without losing context.
+              </p>
+            </article>
+
+            <article class="card card-interactive">
+              <h2><a href="./responsive-portfolios.html">3. Responsive Portfolios</a></h2>
+              <p>
+                Render real viewport sizes across Desktop, Tablet, and Mobile presets and arrange
+                editable device frames using Responsive Showcase templates.
+              </p>
+            </article>
+
+            <article class="card card-interactive">
+              <h2><a href="./secure-redaction.html">4. Secure Redaction</a></h2>
+              <p>
+                Detect sensitive DOM text locally, apply opaque masks instead of reversible blur,
+                and verify permanent pixel sanitization before sharing.
+              </p>
+            </article>
+
+            <article class="card card-interactive">
+              <h2><a href="./software-documentation.html">5. Software Documentation</a></h2>
+              <p>
+                Capture multi-step walkthroughs with automatic numbering, reorderable captions, and
+                export as PNGs, combined sheet, offline PDF, or Markdown plus
+                <code>./assets/</code> ZIP.
+              </p>
+            </article>
+          </div>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-bottom">
+        <span>P-Snap documentation — self-hosted, zero telemetry.</span>
+        <span style="display: inline-flex; gap: 18px; flex-wrap: wrap">
+          <a href="../privacy.html">Privacy policy</a>
+          <a href="../">Return to P-Snap overview</a>
+        </span>
+      </div>
+    </footer>
+    <script src="../app.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "obsidian-grain",
+    "name": "Obsidian Grain",
+    "theme": "dark",
+    "file": "/textures/obsidian-grain.webp",
+    "width": 1280,
+    "height": 800
+  },
+  {
+    "id": "graphite-grid",
+    "name": "Graphite Grid",
+    "theme": "dark",
+    "file": "/textures/graphite-grid.webp",
+    "width": 1280,
+    "height": 800
+  },
+  {
+    "id": "lavender-refraction",
+    "name": "Lavender Refraction",
+    "theme": "dark",
+    "file": "/textures/lavender-refraction.webp",
+    "width": 1280,
+    "height": 800
+  },
+  {
+    "id": "slate-contour",
+    "name": "Slate Contour",
+    "theme": "dark",
+    "file": "/textures/slate-contour.webp",
+    "width": 1280,
+    "height": 800
+  },
+  {
+    "id": "editorial-paper",
+    "name": "Editorial Paper",
+    "theme": "light",
+    "file": "/textures/editorial-paper.webp",
+    "width": 1280,
+    "height": 800
+  },
+  {
+    "id": "daylight-linen",
+    "name": "Daylight Linen",
+    "theme": "light",
+    "file": "/textures/daylight-linen.webp",
+    "width": 1280,
+    "height": 800
+  }
+]

@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Secure Redaction Tutorial — P-Snap</title>
+    <meta
+      name="description"
+      content="Protect sensitive emails, phone numbers, payment patterns, and IP addresses using P-Snap Privacy Shield opaque masks and permanent pixel sanitization."
+    />
+    <link
+      rel="canonical"
+      href="https://projektsvision.com/products/p-snap/tutorials/secure-redaction.html"
+    />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Secure Redaction Tutorial — P-Snap" />
+    <meta
+      property="og:description"
+      content="Protect sensitive emails, phone numbers, payment patterns, and IP addresses using P-Snap Privacy Shield opaque masks and permanent pixel sanitization."
+    />
+    <meta
+      property="og:url"
+      content="https://projektsvision.com/products/p-snap/tutorials/secure-redaction.html"
+    />
+    <meta
+      property="og:image"
+      content="https://projektsvision.com/products/p-snap/media/backdrops/hero-stage-dark.png"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#050507" />
+    <link rel="icon" href="../icons/p-snap-mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="../styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand-link" href="../">
+          <img src="../icons/p-snap-mark.svg" alt="" width="28" height="28" aria-hidden="true" />
+          <span>P-Snap</span>
+        </a>
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          data-nav-toggle
+        >
+          Menu
+        </button>
+        <nav id="primary-nav" class="site-nav" aria-label="Primary navigation" data-site-nav>
+          <a href="../#capture-modes">Capture modes</a>
+          <a href="../#studio-tools">Studio &amp; tools</a>
+          <a href="../#privacy">Privacy</a>
+          <a href="../#permissions">Permissions</a>
+          <a href="./" aria-current="page">Tutorials</a>
+          <a href="../#install">Build locally</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="read-shell">
+      <div class="container read-grid">
+        <aside class="read-sidebar" aria-label="Tutorial navigation">
+          <h2>Documentation</h2>
+          <ul class="read-nav">
+            <li><a href="./">Tutorials overview</a></li>
+            <li><a href="./full-page-capture.html">1. Full-Page Capture</a></li>
+            <li><a href="./scrollable-dashboards.html">2. Scrollable Dashboards</a></li>
+            <li><a href="./responsive-portfolios.html">3. Responsive Portfolios</a></li>
+            <li><a href="./secure-redaction.html" aria-current="page">4. Secure Redaction</a></li>
+            <li><a href="./software-documentation.html">5. Software Documentation</a></li>
+          </ul>
+        </aside>
+
+        <article class="prose">
+          <nav class="breadcrumb" aria-label="Breadcrumb">
+            <a href="../">P-Snap</a>
+            <span aria-hidden="true">/</span>
+            <a href="./">Tutorials</a>
+            <span aria-hidden="true">/</span>
+            <span aria-current="page">Secure Redaction</span>
+          </nav>
+
+          <h1>Secure redaction with Privacy Shield</h1>
+          <p class="lead">
+            Visual blur and pixelation can often be reversed or misread as safe redaction. P-Snap
+            separates editable redaction layers from permanent pixel-level sanitization so sensitive
+            originals never leak in shared output.
+          </p>
+
+          <div class="notice-box">
+            <p>
+              <strong>Important limitation:</strong> Automated DOM matching never guarantees 100%
+              detection. Because optional local OCR (<code>tesseract.js</code>/WASM) is deferred in
+              v1.0, text rendered inside images, canvases, or video frames is not scanned
+              automatically. Always inspect every pixel before sharing.
+            </p>
+          </div>
+
+          <h2>What Privacy Shield detects locally</h2>
+          <ul>
+            <li>Email addresses</li>
+            <li>Phone numbers</li>
+            <li>Common payment card patterns validated with a Luhn check</li>
+            <li>IPv4 and IPv6 addresses</li>
+            <li>Selected form field values</li>
+            <li>Custom user-defined patterns</li>
+          </ul>
+
+          <h2>Step-by-step workflow</h2>
+          <ol>
+            <li>Capture the page into Studio and open <strong>Privacy Shield</strong>.</li>
+            <li>
+              Run the local scan. All matching runs strictly inside your browser with zero outbound
+              requests.
+            </li>
+            <li>
+              Review every candidate box. Dismiss false positives and manually draw additional
+              <strong>opaque mask</strong> rectangles over any missed sensitive data (such as
+              account IDs inside images).
+            </li>
+            <li>
+              Use <strong>solid opaque masks</strong> — never rely on blur or pixelation for
+              confidential content.
+            </li>
+            <li>
+              Run <strong>Permanent Sanitization</strong>. Unlike an editable Studio overlay layer,
+              permanent sanitization flattens the masks into a brand-new raster where the original
+              sensitive pixels are overwritten and discarded.
+            </li>
+            <li>
+              Verify that thumbnails, previews, and exported sanitized <code>.psnap</code> bundles
+              exclude the original unredacted asset. If another saved project references that
+              original asset, P-Snap warns you before deletion.
+            </li>
+          </ol>
+
+          <h2>Verification checklist before sharing</h2>
+          <ul>
+            <li>
+              Confirm the exported file is the <em>sanitized</em> PNG/JPEG/WebP or sanitized
+              <code>.psnap</code> bundle.
+            </li>
+            <li>
+              Inspect sensitive regions at 100% zoom — zero original glyphs or bleed pixels should
+              appear at mask edges.
+            </li>
+            <li>
+              Remember that P-Snap's redacting logger strips raw image bytes and URL query tokens
+              from diagnostic output.
+            </li>
+          </ul>
+
+          <nav class="tutorial-pager" aria-label="Tutorial pagination">
+            <a class="btn btn-secondary" href="./responsive-portfolios.html"
+              >Previous: Responsive Portfolios</a
+            >
+            <a class="btn btn-primary" href="./software-documentation.html"
+              >Next: Software Documentation</a
+            >
+          </nav>
+        </article>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-bottom">
+        <span>P-Snap documentation — self-hosted, zero telemetry.</span>
+        <span style="display: inline-flex; gap: 18px; flex-wrap: wrap">
+          <a href="../privacy.html">Privacy policy</a>
+          <a href="../">Return to P-Snap overview</a>
+        </span>
+      </div>
+    </footer>
+    <script src="../app.js" defer></script>
+  </body>
+</html>

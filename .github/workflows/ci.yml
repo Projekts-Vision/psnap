@@ -1,0 +1,68 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Verify, Build & E2E
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Locked install
+        run: pnpm install --frozen-lockfile
+
+      - name: Run full verification gate (format, lint, typecheck, arch, coverage, build, permissions, bundle, licenses, ratchets)
+        run: pnpm verify
+
+      - name: Package production ZIP
+        run: pnpm zip
+
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: End-to-end & accessibility tests (real Chromium MV3 under Xvfb)
+        run: xvfb-run --auto-servernum --server-args="-screen 0 1440x900x24" pnpm test:e2e
+
+      - name: Visual surface checks
+        run: xvfb-run --auto-servernum --server-args="-screen 0 1440x900x24" pnpm test:visual
+
+      - name: Build self-contained product site
+        run: pnpm --dir site build
+
+      - name: Verify reproducible release packaging
+        run: pnpm release:prepare
+
+      - name: Upload verification artifacts on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 7

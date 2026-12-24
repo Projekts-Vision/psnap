@@ -1,0 +1,38 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# WXT & build outputs
+.wxt/
+.output/
+dist/
+site/dist/
+release-artifacts/
+*.zip
+
+# Testing & coverage
+coverage/
+coverage-*/
+playwright-report/
+test-results/
+test-results-*/
+blob-report/
+tests/visual/__captures__/
+
+# Caches & logs
+*.log
+.eslintcache
+.cache/
+*.tsbuildinfo
+
+# OS & editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Local env
+.env
+.env.*
+!.env.example

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>P-Snap Fixture: Virtualized List</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 24px;
+        background: #0c0c11;
+        color: #f4f4f8;
+        font-family: system-ui, sans-serif;
+      }
+      .meta {
+        margin-bottom: 12px;
+        font-family: ui-monospace, monospace;
+        font-size: 13px;
+        color: #c6c6d6;
+      }
+      #virtual-list {
+        height: 480px;
+        width: 560px;
+        overflow-y: auto;
+        border: 2px solid #b9a6ff;
+        background: #14141f;
+        position: relative;
+      }
+      #spacer {
+        position: relative;
+        width: 100%;
+      }
+      .vrow {
+        position: absolute;
+        left: 0;
+        right: 0;
+        height: 48px;
+        padding: 0 16px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid #262638;
+        font-family: ui-monospace, monospace;
+        font-size: 13px;
+      }
+      .vrow:nth-child(even) {
+        background: #191928;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Virtualized List Fixture</h1>
+    <div class="meta" id="meta" data-testid="virtual-meta">total=200 mode=finite</div>
+    <div id="virtual-list" data-testid="virtual-list">
+      <div id="spacer"></div>
+    </div>
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      const isInfinite = params.get('infinite') === '1';
+      const rowHeight = 48;
+      let total = isInfinite ? 200 : 200;
+      const list = document.getElementById('virtual-list');
+      const spacer = document.getElementById('spacer');
+      const meta = document.getElementById('meta');
+
+      function render() {
+        spacer.style.height = `${total * rowHeight}px`;
+        const scrollTop = list.scrollTop;
+        const start = Math.max(0, Math.floor(scrollTop / rowHeight) - 2);
+        const end = Math.min(total, Math.ceil((scrollTop + list.clientHeight) / rowHeight) + 2);
+        spacer.innerHTML = '';
+        for (let i = start; i < end; i++) {
+          const el = document.createElement('div');
+          el.className = 'vrow';
+          el.style.top = `${i * rowHeight}px`;
+          el.dataset.testid = `vrow-${i}`;
+          el.innerHTML = `<span>VROW_${String(i).padStart(4, '0')}</span><span>y=${i * rowHeight}</span>`;
+          spacer.appendChild(el);
+        }
+        meta.textContent = `total=${total} visible=${start}..${end} mode=${isInfinite ? 'infinite' : 'finite'}`;
+      }
+
+      list.addEventListener('scroll', () => {
+        if (isInfinite && list.scrollTop + list.clientHeight >= list.scrollHeight - 200) {
+          total += 100;
+        }
+        render();
+      });
+      render();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,265 @@
+import { BRAND_KIT_SCHEMA_VERSION, type BrandKit } from './types';
+
+const STARTER_TIMESTAMP = 1735689600000;
+
+export const STARTER_BRAND_KITS: readonly BrandKit[] = [
+  {
+    schemaVersion: BRAND_KIT_SCHEMA_VERSION,
+    id: 'brand-kit-obsidian-tech',
+    name: 'Obsidian Tech',
+    description: 'Dark obsidian surfaces with restrained lavender halo accents.',
+    builtIn: true,
+    colors: {
+      primary: '#F4F4F8',
+      secondary: '#C6C6D6',
+      accent: '#B9A6FF',
+      background: '#050507',
+      surface: '#0C0C11',
+      text: '#F4F4F8',
+      muted: '#9A9AAE',
+    },
+    gradients: [
+      {
+        id: 'grad-obsidian-halo',
+        name: 'Obsidian Halo',
+        angleDeg: 135,
+        stops: [
+          { offset: 0, color: '#0C0C11' },
+          { offset: 0.55, color: '#13131B' },
+          { offset: 1, color: '#241F3A' },
+        ],
+      },
+      {
+        id: 'grad-obsidian-deep',
+        name: 'Deep Graphite',
+        angleDeg: 180,
+        stops: [
+          { offset: 0, color: '#13131B' },
+          { offset: 1, color: '#050507' },
+        ],
+      },
+    ],
+    logos: [
+      {
+        id: 'logo-obsidian-mark',
+        label: 'Obsidian Tech Mark',
+        assetPath: '/brand-kits/obsidian-tech-mark.png',
+        variant: 'dark',
+      },
+    ],
+    fonts: {
+      heading: 'Outfit, system-ui, sans-serif',
+      body: 'Outfit, system-ui, sans-serif',
+      mono: 'ui-monospace, SFMono-Regular, Menlo, monospace',
+    },
+    backgrounds: [
+      {
+        id: 'bg-obsidian-halo',
+        name: 'Halo Backdrop',
+        type: 'gradient',
+        gradientId: 'grad-obsidian-halo',
+        padding: 48,
+        borderRadius: 16,
+      },
+      {
+        id: 'bg-obsidian-solid',
+        name: 'Obsidian Solid',
+        type: 'solid',
+        color: '#050507',
+        padding: 40,
+        borderRadius: 12,
+      },
+    ],
+    frameStyle: {
+      kind: 'browser',
+      backgroundColor: '#13131B',
+      borderColor: '#FFFFFF1A',
+      borderRadius: 14,
+      showControls: true,
+    },
+    annotationStyle: {
+      strokeColor: '#B9A6FF',
+      fillColor: '#B9A6FF26',
+      strokeWidth: 3,
+      fontFamily: 'Outfit, system-ui, sans-serif',
+    },
+    watermark: {
+      enabled: false,
+      position: 'bottom-right',
+      opacity: 0.5,
+    },
+    canvasPresetIds: ['preset-desktop-1440x900', 'preset-social-1200x630'],
+    filenamePattern: '{domain}-{mode}-{date}',
+    createdAt: STARTER_TIMESTAMP,
+    updatedAt: STARTER_TIMESTAMP,
+  },
+  {
+    schemaVersion: BRAND_KIT_SCHEMA_VERSION,
+    id: 'brand-kit-daylight-editorial',
+    name: 'Daylight Editorial',
+    description: 'Clean warm daylight framing tuned for articles, launches, and case studies.',
+    builtIn: true,
+    colors: {
+      primary: '#18181B',
+      secondary: '#3F3F46',
+      accent: '#5B46C8',
+      background: '#F8F7F4',
+      surface: '#FFFFFF',
+      text: '#18181B',
+      muted: '#71717A',
+    },
+    gradients: [
+      {
+        id: 'grad-daylight-paper',
+        name: 'Warm Paper',
+        angleDeg: 135,
+        stops: [
+          { offset: 0, color: '#FFFFFF' },
+          { offset: 1, color: '#ECEAE3' },
+        ],
+      },
+      {
+        id: 'grad-daylight-mist',
+        name: 'Editorial Mist',
+        angleDeg: 145,
+        stops: [
+          { offset: 0, color: '#F3F1FA' },
+          { offset: 1, color: '#E8E6E1' },
+        ],
+      },
+    ],
+    logos: [
+      {
+        id: 'logo-daylight-mark',
+        label: 'Daylight Editorial Mark',
+        assetPath: '/brand-kits/daylight-editorial-mark.png',
+        variant: 'light',
+      },
+    ],
+    fonts: {
+      heading: 'Outfit, system-ui, sans-serif',
+      body: 'Outfit, system-ui, sans-serif',
+      mono: 'ui-monospace, SFMono-Regular, Menlo, monospace',
+    },
+    backgrounds: [
+      {
+        id: 'bg-daylight-paper',
+        name: 'Warm Paper',
+        type: 'gradient',
+        gradientId: 'grad-daylight-paper',
+        padding: 56,
+        borderRadius: 14,
+      },
+      {
+        id: 'bg-daylight-solid',
+        name: 'Clean White',
+        type: 'solid',
+        color: '#FFFFFF',
+        padding: 36,
+        borderRadius: 10,
+      },
+    ],
+    frameStyle: {
+      kind: 'window-minimal',
+      backgroundColor: '#FFFFFF',
+      borderColor: '#18181B1A',
+      borderRadius: 12,
+      showControls: true,
+    },
+    annotationStyle: {
+      strokeColor: '#5B46C8',
+      fillColor: '#5B46C81A',
+      strokeWidth: 2.5,
+      fontFamily: 'Outfit, system-ui, sans-serif',
+    },
+    watermark: {
+      enabled: false,
+      position: 'bottom-right',
+      opacity: 0.4,
+    },
+    canvasPresetIds: ['preset-creative-1600x1200', 'preset-social-1200x630'],
+    filenamePattern: '{title}-{width}x{height}-{date}',
+    createdAt: STARTER_TIMESTAMP,
+    updatedAt: STARTER_TIMESTAMP,
+  },
+  {
+    schemaVersion: BRAND_KIT_SCHEMA_VERSION,
+    id: 'brand-kit-mono-docs',
+    name: 'Mono Docs',
+    description: 'High-contrast monochrome styling for technical documentation and changelogs.',
+    builtIn: true,
+    colors: {
+      primary: '#E4E4E7',
+      secondary: '#A1A1AA',
+      accent: '#E4E4E7',
+      background: '#111114',
+      surface: '#1A1A1F',
+      text: '#F4F4F5',
+      muted: '#8A8A96',
+    },
+    gradients: [
+      {
+        id: 'grad-mono-slate',
+        name: 'Mono Slate',
+        angleDeg: 180,
+        stops: [
+          { offset: 0, color: '#222228' },
+          { offset: 1, color: '#111114' },
+        ],
+      },
+    ],
+    logos: [
+      {
+        id: 'logo-mono-mark',
+        label: 'Mono Docs Mark',
+        assetPath: '/brand-kits/mono-docs-mark.png',
+        variant: 'mark',
+      },
+    ],
+    fonts: {
+      heading: 'ui-monospace, SFMono-Regular, Menlo, monospace',
+      body: 'Outfit, system-ui, sans-serif',
+      mono: 'ui-monospace, SFMono-Regular, Menlo, monospace',
+    },
+    backgrounds: [
+      {
+        id: 'bg-mono-slate',
+        name: 'Mono Slate',
+        type: 'gradient',
+        gradientId: 'grad-mono-slate',
+        padding: 32,
+        borderRadius: 8,
+      },
+      {
+        id: 'bg-mono-flat',
+        name: 'Flat Dark',
+        type: 'solid',
+        color: '#1A1A1F',
+        padding: 24,
+        borderRadius: 8,
+      },
+    ],
+    frameStyle: {
+      kind: 'desktop',
+      backgroundColor: '#1A1A1F',
+      borderColor: '#FFFFFF24',
+      borderRadius: 8,
+      showControls: false,
+    },
+    annotationStyle: {
+      strokeColor: '#F4F4F5',
+      fillColor: '#FFFFFF1F',
+      strokeWidth: 2,
+      fontFamily: 'ui-monospace, SFMono-Regular, Menlo, monospace',
+    },
+    watermark: {
+      enabled: false,
+      position: 'bottom-right',
+      opacity: 0.4,
+    },
+    canvasPresetIds: ['preset-creative-794x1123', 'preset-desktop-1280x720'],
+    filenamePattern: '{domain}-{preset}-{date}-{time}',
+    createdAt: STARTER_TIMESTAMP,
+    updatedAt: STARTER_TIMESTAMP,
+  },
+];

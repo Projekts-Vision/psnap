@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>P-Snap Fixture: Cross-Origin Iframe</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 32px;
+        background: #0c0c11;
+        color: #f4f4f8;
+        font-family: system-ui, sans-serif;
+      }
+      .layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 24px;
+        margin-top: 20px;
+      }
+      .box {
+        padding: 16px;
+        border-radius: 10px;
+        background: #14141f;
+        border: 1px solid #2b2b3d;
+      }
+      iframe {
+        width: 100%;
+        height: 260px;
+        border: 2px solid #f59e0b;
+        border-radius: 8px;
+        background: #1d150c;
+        display: block;
+      }
+      .local-target {
+        height: 260px;
+        border: 2px solid #34d399;
+        border-radius: 8px;
+        background: #0e241c;
+        display: grid;
+        place-items: center;
+        font-weight: 700;
+      }
+      #access-check {
+        margin-top: 12px;
+        font-family: ui-monospace, monospace;
+        font-size: 12px;
+        color: #fbbf24;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Cross-Origin / Sandboxed Iframe Fallback Fixture</h1>
+    <div class="layout">
+      <div class="box">
+        <h2>Inaccessible Sandboxed Frame</h2>
+        <iframe
+          id="opaque-frame"
+          data-testid="cross-origin-iframe"
+          title="Sandboxed opaque origin frame"
+          sandbox=""
+          srcdoc="<!doctype html><html><body style='margin:0;padding:24px;background:#261a08;color:#fde68a;font-family:system-ui,sans-serif'><h3>OPAQUE_SANDBOX_CONTENT</h3><p>Parent DOM cannot read this document; region crop fallback applies.</p></body></html>"
+        ></iframe>
+        <div id="access-check" data-testid="iframe-access-status">checking...</div>
+      </div>
+      <div class="box">
+        <h2>Same-Origin Accessible Target</h2>
+        <div class="local-target" data-testid="accessible-target">ACCESSIBLE_DOM_REGION</div>
+      </div>
+    </div>
+    <script>
+      const frame = document.getElementById('opaque-frame');
+      const status = document.getElementById('access-check');
+      frame.addEventListener('load', () => {
+        try {
+          const doc = frame.contentDocument;
+          if (!doc || !doc.body) {
+            status.textContent = 'cross-origin-blocked';
+            return;
+          }
+          void doc.body.innerHTML;
+          status.textContent = 'accessible';
+        } catch {
+          status.textContent = 'cross-origin-blocked';
+        }
+      });
+    </script>
+  </body>
+</html>

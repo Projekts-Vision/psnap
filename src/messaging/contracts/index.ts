@@ -1,0 +1,23 @@
+export {
+  PROTOCOL_VERSION,
+  type ElementStyleSnapshot,
+  type ExtensionSettings,
+  type ExtensionTheme,
+  type MessageEnvelope,
+  type MessagePayloadMap,
+  type MessageResponse,
+  type MessageResponseMap,
+  type MessageSenderRole,
+  type MessageType,
+  type OffscreenTileInput,
+  type OverlayMode,
+  type PSnapMessage,
+  type PSnapMessageOf,
+  type PSnapResponseOf,
+  type PrivacyDetectorFlags,
+  type PrivacyFinding,
+  type PrivacyFindingKind,
+  type PrivacyScanCategory,
+  type RedactionMaskRegion,
+} from './types';
+export { createErrorResponse, createMessageEnvelope, createSuccessResponse } from './helpers';

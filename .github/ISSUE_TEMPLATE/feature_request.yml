@@ -1,0 +1,28 @@
+name: Feature request
+description: Suggest an improvement consistent with P-Snap's local-first, privacy-respecting design
+title: '[Feature]: '
+labels: ['enhancement']
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Workflow problem
+      description: Describe what you are trying to capture, compose, redact, or document.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Keep the proposal minimal and explain any UI, permission, or storage impact.
+    validations:
+      required: true
+  - type: checkboxes
+    id: constraints
+    attributes:
+      label: Local-first alignment
+      options:
+        - label: Works entirely locally with no accounts, ads, telemetry, or required cloud backend.
+          required: true
+        - label: Does not require blanket host permissions or arbitrary JavaScript execution.
+          required: true

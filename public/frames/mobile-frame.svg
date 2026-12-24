@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 426 880" fill="none" role="img" aria-label="Generic mobile device frame">
+  <title>Mobile Frame</title>
+  <!-- Side hardware key silhouettes (generic) -->
+  <rect x="0" y="160" width="3" height="36" rx="1.5" fill="var(--frame-border, #2e2e3d)" />
+  <rect x="0" y="216" width="3" height="58" rx="1.5" fill="var(--frame-border, #2e2e3d)" />
+  <rect x="423" y="196" width="3" height="72" rx="1.5" fill="var(--frame-border, #2e2e3d)" />
+  <!-- Outer generic phone shell -->
+  <rect
+    x="4"
+    y="2"
+    width="418"
+    height="876"
+    rx="48"
+    fill="var(--frame-body, #13131b)"
+    stroke="var(--frame-border, rgba(255,255,255,0.18))"
+    stroke-width="2"
+  />
+  <!-- Subtle inner rim -->
+  <rect
+    x="10"
+    y="8"
+    width="406"
+    height="864"
+    rx="43"
+    stroke="var(--frame-border, rgba(255,255,255,0.06))"
+  />
+  <!-- Generic speaker slit & sensor dot inside bezel (keeps viewport unobstructed) -->
+  <rect x="187" y="10" width="52" height="3" rx="1.5" fill="var(--frame-dot, #2b2b3a)" />
+  <circle cx="250" cy="11.5" r="2.2" fill="var(--frame-dot, #2b2b3a)" />
+  <!-- Viewport slot: x=18, y=18, width=390, height=844 -->
+  <rect
+    id="viewport-slot"
+    x="18"
+    y="18"
+    width="390"
+    height="844"
+    rx="30"
+    fill="var(--frame-viewport, #050507)"
+    stroke="var(--frame-border, rgba(255,255,255,0.08))"
+  />
+</svg>

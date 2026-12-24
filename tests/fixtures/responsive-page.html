@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>P-Snap Fixture: Responsive Page</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #0c0c11;
+        color: #f4f4f8;
+        font-family: system-ui, sans-serif;
+      }
+      .banner {
+        padding: 16px 20px;
+        border-bottom: 2px solid #ffffff;
+        font-weight: 800;
+        font-size: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .bp-label::after {
+        content: 'BP_XS_360';
+      }
+      .banner {
+        background: #7f1d1d;
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+        padding: 16px;
+      }
+      .tile {
+        padding: 24px 16px;
+        border-radius: 8px;
+        background: #191926;
+        border: 1px solid #303048;
+        text-align: center;
+        font-weight: 600;
+      }
+
+      @media (min-width: 640px) {
+        .banner {
+          background: #78350f;
+        }
+        .bp-label::after {
+          content: 'BP_SM_640';
+        }
+        .grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (min-width: 768px) {
+        .banner {
+          background: #14532d;
+        }
+        .bp-label::after {
+          content: 'BP_TABLET_768';
+        }
+        .grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      @media (min-width: 1024px) {
+        .banner {
+          background: #1e3a8a;
+        }
+        .bp-label::after {
+          content: 'BP_LAPTOP_1024';
+        }
+        .grid {
+          grid-template-columns: repeat(4, 1fr);
+        }
+      }
+      @media (min-width: 1440px) {
+        .banner {
+          background: #4c1d95;
+        }
+        .bp-label::after {
+          content: 'BP_DESKTOP_1440';
+        }
+        .grid {
+          grid-template-columns: repeat(6, 1fr);
+        }
+      }
+      .readout {
+        font-family: ui-monospace, monospace;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="banner" data-testid="responsive-banner">
+      <span class="bp-label" data-testid="bp-label"></span>
+      <span id="viewport-readout" class="readout" data-testid="viewport-readout"></span>
+    </header>
+    <main class="grid" data-testid="responsive-grid">
+      <div class="tile">Tile 1</div>
+      <div class="tile">Tile 2</div>
+      <div class="tile">Tile 3</div>
+      <div class="tile">Tile 4</div>
+      <div class="tile">Tile 5</div>
+      <div class="tile">Tile 6</div>
+    </main>
+    <script>
+      function update() {
+        document.getElementById('viewport-readout').textContent =
+          `${window.innerWidth}x${window.innerHeight} @${window.devicePixelRatio}x`;
+      }
+      window.addEventListener('resize', update);
+      update();
+    </script>
+  </body>
+</html>

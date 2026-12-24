@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>P-Snap Fixture: Horizontal Table</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 20px;
+        background: #0c0c11;
+        color: #f4f4f8;
+        font-family: system-ui, sans-serif;
+      }
+      h1 {
+        font-size: 18px;
+        margin: 0 0 12px;
+      }
+      #table-container {
+        width: 760px;
+        height: 440px;
+        overflow: auto;
+        border: 2px solid #b9a6ff;
+        background: #12121b;
+        position: relative;
+      }
+      table {
+        border-collapse: separate;
+        border-spacing: 0;
+        width: 2200px;
+        font-family: ui-monospace, monospace;
+        font-size: 12px;
+      }
+      th,
+      td {
+        width: 150px;
+        height: 42px;
+        padding: 0 10px;
+        border-right: 1px solid #2b2b3d;
+        border-bottom: 1px solid #2b2b3d;
+        white-space: nowrap;
+        text-align: left;
+      }
+      thead th {
+        position: sticky;
+        top: 0;
+        z-index: 3;
+        background: #23233a;
+        color: #efe6ff;
+        font-weight: 700;
+      }
+      th.sticky-col,
+      td.sticky-col {
+        position: sticky;
+        left: 0;
+        z-index: 2;
+        background: #1a1a2e;
+        color: #b9a6ff;
+        font-weight: 700;
+      }
+      thead th.sticky-col {
+        z-index: 4;
+        background: #31255d;
+      }
+      td.edge-right {
+        background: #14332a;
+        color: #6ee7b7;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Wide Scrollable Data Table (2200px wide)</h1>
+    <div id="table-container" data-testid="table-container">
+      <table data-testid="wide-table">
+        <thead>
+          <tr id="head-row"></tr>
+        </thead>
+        <tbody id="body-rows"></tbody>
+      </table>
+    </div>
+    <script>
+      const cols = 14;
+      const rows = 36;
+      const headRow = document.getElementById('head-row');
+      for (let c = 0; c < cols; c++) {
+        const th = document.createElement('th');
+        if (c === 0) th.className = 'sticky-col';
+        th.textContent = `COL_${String(c + 1).padStart(2, '0')}`;
+        headRow.appendChild(th);
+      }
+      const tbody = document.getElementById('body-rows');
+      for (let r = 0; r < rows; r++) {
+        const tr = document.createElement('tr');
+        for (let c = 0; c < cols; c++) {
+          const td = document.createElement('td');
+          if (c === 0) td.className = 'sticky-col';
+          if (c === cols - 1) td.className = 'edge-right';
+          td.textContent = `R${String(r + 1).padStart(2, '0')}C${String(c + 1).padStart(2, '0')}`;
+          tr.appendChild(td);
+        }
+        tbody.appendChild(tr);
+      }
+    </script>
+  </body>
+</html>

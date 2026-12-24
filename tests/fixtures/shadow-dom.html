@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>P-Snap Fixture: Shadow DOM</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 32px;
+        background: #0c0c11;
+        color: #f4f4f8;
+        font-family: system-ui, sans-serif;
+      }
+      .grid {
+        display: flex;
+        gap: 24px;
+        margin-top: 24px;
+        flex-wrap: wrap;
+      }
+      .host-note {
+        font-size: 13px;
+        color: #9a9aae;
+        margin-top: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Shadow DOM Encapsulation Fixture</h1>
+    <div class="grid">
+      <psnap-card
+        id="shadow-card-1"
+        data-testid="shadow-card-1"
+        heading="Outer Shadow Card"
+        value="shadow@example.test"
+      ></psnap-card>
+      <psnap-card
+        id="shadow-card-2"
+        data-testid="shadow-card-2"
+        heading="Second Shadow Card"
+        value="nested-component"
+      ></psnap-card>
+    </div>
+    <p class="host-note">
+      Open shadow roots with nested custom element for element picker and overlay isolation checks.
+    </p>
+    <script>
+      class PsnapInner extends HTMLElement {
+        constructor() {
+          super();
+          const root = this.attachShadow({ mode: 'open' });
+          root.innerHTML = `
+            <style>
+              .badge { display: inline-block; padding: 6px 10px; border-radius: 6px; background: #2d2159; color: #efe6ff; font-family: ui-monospace, monospace; font-size: 12px; border: 1px solid #b9a6ff; }
+            </style>
+            <span class="badge" data-testid="inner-shadow-badge">${this.getAttribute('label') || 'INNER_BADGE'}</span>
+          `;
+        }
+      }
+      class PsnapCard extends HTMLElement {
+        constructor() {
+          super();
+          const root = this.attachShadow({ mode: 'open' });
+          const heading = this.getAttribute('heading') || 'Card';
+          const value = this.getAttribute('value') || '';
+          root.innerHTML = `
+            <style>
+              .box { width: 320px; padding: 20px; border-radius: 12px; background: #151520; border: 1px solid #303048; color: #f4f4f8; }
+              h2 { margin: 0 0 8px; font-size: 18px; }
+              p { margin: 0 0 12px; font-size: 14px; color: #c6c6d6; }
+              button { padding: 8px 12px; border-radius: 6px; border: 0; background: #b9a6ff; color: #0c0c11; font-weight: 600; cursor: pointer; }
+            </style>
+            <div class="box" data-testid="shadow-box">
+              <h2>${heading}</h2>
+              <p>${value}</p>
+              <psnap-inner label="NESTED_SHADOW_OK"></psnap-inner>
+              <div style="margin-top: 12px;"><button type="button">Inspect Me</button></div>
+            </div>
+          `;
+        }
+      }
+      customElements.define('psnap-inner', PsnapInner);
+      customElements.define('psnap-card', PsnapCard);
+    </script>
+  </body>
+</html>

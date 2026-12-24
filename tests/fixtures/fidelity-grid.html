@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>P-Snap Fixture: Fidelity Grid</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #101010;
+        color: #ffffff;
+        font-family: ui-monospace, monospace;
+        overflow-x: hidden;
+      }
+      #canvas {
+        position: relative;
+        width: 1200px;
+        height: 800px;
+        background-color: #101010;
+        background-image:
+          linear-gradient(to right, rgba(255, 255, 255, 0.18) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(255, 255, 255, 0.18) 1px, transparent 1px);
+        background-size: 100px 100px;
+      }
+      .block {
+        position: absolute;
+        width: 100px;
+        height: 100px;
+      }
+      .line-h {
+        position: absolute;
+        left: 0;
+        width: 1200px;
+        height: 1px;
+        background: #ffffff;
+      }
+      .line-v {
+        position: absolute;
+        top: 0;
+        height: 100%;
+        width: 1px;
+        background: #ffffff;
+      }
+      .corner {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+      }
+      .checker {
+        position: absolute;
+        left: 700px;
+        top: 100px;
+        width: 100px;
+        height: 100px;
+        background-image:
+          linear-gradient(45deg, #ffffff 25%, #000000 25%),
+          linear-gradient(-45deg, #ffffff 25%, #000000 25%),
+          linear-gradient(45deg, #000000 75%, #ffffff 75%),
+          linear-gradient(-45deg, #000000 75%, #ffffff 75%);
+        background-size: 16px 16px;
+        background-position:
+          0 0,
+          0 8px,
+          8px -8px,
+          -8px 0;
+      }
+      .coord-label {
+        position: absolute;
+        font-size: 11px;
+        color: #ffffff;
+        background: #000000;
+        padding: 1px 4px;
+      }
+      .row-marker {
+        position: absolute;
+        left: 0;
+        right: 0;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 12px;
+        font-size: 14px;
+        font-weight: 700;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="canvas" data-testid="fidelity-canvas">
+      <!-- Corner registration squares (20x20 pure markers) -->
+      <div class="corner" style="left: 0; top: 0; background: #ff0000"></div>
+      <div class="corner" style="right: 0; top: 0; background: #00ff00"></div>
+      <div class="corner" style="left: 0; bottom: 0; background: #0000ff"></div>
+      <div class="corner" style="right: 0; bottom: 0; background: #ffff00"></div>
+
+      <!-- Known pure RGB blocks (100x100 each at exact integer coordinates) -->
+      <div
+        class="block"
+        data-testid="block-red"
+        style="left: 100px; top: 100px; background: #ff0000"
+      ></div>
+      <div
+        class="block"
+        data-testid="block-green"
+        style="left: 200px; top: 100px; background: #00ff00"
+      ></div>
+      <div
+        class="block"
+        data-testid="block-blue"
+        style="left: 300px; top: 100px; background: #0000ff"
+      ></div>
+      <div
+        class="block"
+        data-testid="block-yellow"
+        style="left: 400px; top: 100px; background: #ffff00"
+      ></div>
+      <div
+        class="block"
+        data-testid="block-cyan"
+        style="left: 500px; top: 100px; background: #00ffff"
+      ></div>
+      <div
+        class="block"
+        data-testid="block-magenta"
+        style="left: 600px; top: 100px; background: #ff00ff"
+      ></div>
+
+      <!-- Crisp checkerboard -->
+      <div class="checker" data-testid="block-checker"></div>
+
+      <!-- Crisp 1px lines -->
+      <div class="line-h" style="top: 300px"></div>
+      <div class="line-v" style="left: 400px"></div>
+
+      <!-- Coordinate labels -->
+      <div class="coord-label" style="left: 100px; top: 210px">(100,100) #FF0000</div>
+      <div class="coord-label" style="left: 400px; top: 210px">(400,100) #FFFF00</div>
+      <div class="coord-label" style="left: 700px; top: 210px">(700,100) CHECKER</div>
+    </div>
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      const mode = params.get('mode') || 'viewport';
+      const heightParam = Number(params.get('height') || (mode === 'full' ? '2400' : '800'));
+      const canvas = document.getElementById('canvas');
+      canvas.style.height = `${heightParam}px`;
+      if (params.get('width')) canvas.style.width = `${Number(params.get('width'))}px`;
+
+      // Unique RGB bar every 200px for missing/duplicate stitch row detection
+      const palette = [
+        '#e6194b',
+        '#3cb44b',
+        '#ffe119',
+        '#4363d8',
+        '#f58231',
+        '#911eb4',
+        '#46f0f0',
+        '#f032e6',
+        '#bcf60c',
+        '#008080',
+        '#e6beff',
+        '#9a6324',
+      ];
+      for (let y = 400; y < heightParam; y += 200) {
+        const idx = Math.floor(y / 200);
+        const bar = document.createElement('div');
+        bar.className = 'row-marker';
+        bar.style.top = `${y}px`;
+        // Encode unique stripe color per row via exact R,G,B
+        const r = ((idx * 37) % 200) + 30;
+        const g = ((idx * 73) % 200) + 30;
+        const b = ((idx * 109) % 200) + 30;
+        bar.style.background = `rgb(${r}, ${g}, ${b})`;
+        bar.dataset.rowIndex = String(idx);
+        bar.dataset.rgb = `${r},${g},${b}`;
+        bar.innerHTML = `<span>ROW_${String(idx).padStart(2, '0')}</span><span>y=${y}px rgb(${r},${g},${b})</span>`;
+        canvas.appendChild(bar);
+        void palette;
+      }
+    </script>
+  </body>
+</html>

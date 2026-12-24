@@ -1,0 +1,63 @@
+name: Bug report
+description: Report a reproducible bug in P-Snap (do not attach sensitive screenshots or credentials)
+title: '[Bug]: '
+labels: ['bug']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting an issue. Please **never** attach unredacted screenshots, tokens, or personal data.
+  - type: input
+    id: versions
+    attributes:
+      label: P-Snap version & browser version
+      placeholder: e.g. P-Snap 1.0.0, Chrome 131.0.6778.109, Windows 11
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Capture mode or surface
+      options:
+        - Floating Quick Preview / Auto-copy
+        - Quick Capture Popup
+        - Visible viewport
+        - Full page
+        - Precision region / Overlay
+        - Smart element
+        - Scrollable container
+        - Custom viewport / Responsive
+        - Studio editor / Export
+        - Library / .psnap import-export
+        - Privacy Shield / Redaction
+        - Developer Lens
+        - Before & After
+        - Brand Kits / Capture Recipes
+        - Step Builder
+        - Settings / Command Center
+        - Product site / Tutorials
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Prefer a minimal HTML snippet or steps on a public, non-sensitive page.
+      placeholder: |
+        1. Open ...
+        2. Click ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected vs actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: console
+    attributes:
+      label: Redacted console output (optional)
+      description: Strip URL query parameters or page text before pasting.
+      render: text

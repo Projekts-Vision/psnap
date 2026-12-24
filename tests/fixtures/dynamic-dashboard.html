@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>P-Snap Fixture: Dynamic Dashboard</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        background: #0c0c11;
+        color: #f4f4f8;
+        font-family: system-ui, sans-serif;
+      }
+      .promo-banner,
+      #cookie-bar {
+        background: #422006;
+        color: #fde68a;
+        padding: 10px 24px;
+        font-size: 13px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid #92400e;
+      }
+      main {
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 24px;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+      .card {
+        background: #14141f;
+        border: 1px solid #2b2b3d;
+        border-radius: 12px;
+        padding: 20px;
+      }
+      .card h2 {
+        font-size: 16px;
+        margin: 0 0 12px;
+        color: #f4f4f8;
+      }
+      .field {
+        margin-bottom: 10px;
+        font-size: 14px;
+        color: #c6c6d6;
+      }
+      input {
+        width: 100%;
+        padding: 8px 10px;
+        background: #0f0f17;
+        border: 1px solid #303048;
+        border-radius: 6px;
+        color: #f4f4f8;
+        font-family: ui-monospace, monospace;
+      }
+      .lens-sample {
+        padding: 18px 22px;
+        margin: 12px 0;
+        border-radius: 10px;
+        background: #1f1b38;
+        color: #efe6ff;
+        font-size: 15px;
+        line-height: 22px;
+        font-weight: 600;
+        border: 1px solid #b9a6ff;
+      }
+      .compare-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+      }
+      .compare-grid img {
+        width: 100%;
+        height: 120px;
+        object-fit: cover;
+        border-radius: 6px;
+        border: 1px solid #2b2b3d;
+      }
+      .menu-trigger {
+        padding: 8px 14px;
+        background: #b9a6ff;
+        color: #0c0c11;
+        border: 0;
+        border-radius: 6px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .menu-popup {
+        margin-top: 8px;
+        padding: 10px;
+        background: #222233;
+        border: 1px solid #40405a;
+        border-radius: 8px;
+        display: none;
+      }
+      .menu-popup.open {
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="cookie-bar" class="promo-banner" data-testid="cookie-bar">
+      <span>CLEAN_CAPTURE_HIDE_TARGET: Dismissible cookie notice</span>
+      <button type="button" id="dismiss-cookie">Hide</button>
+    </div>
+    <main>
+      <section class="card" data-testid="privacy-sample-card">
+        <h2>Privacy Shield Detection Sample</h2>
+        <div class="field">
+          Email: <span data-testid="pii-email">alex.jordan@example.test</span>
+        </div>
+        <div class="field">Phone: <span data-testid="pii-phone">+1 (415) 555-0199</span></div>
+        <div class="field">
+          Test Card (Luhn): <span data-testid="pii-card">4111 1111 1111 1111</span>
+        </div>
+        <div class="field">IPv4: <span data-testid="pii-ipv4">192.0.2.42</span></div>
+        <div class="field">
+          IPv6: <span data-testid="pii-ipv6">2001:0db8:85a3:0000:0000:8a2e:0370:7334</span>
+        </div>
+        <div class="field">
+          <label for="secret-input">API Secret Field</label>
+          <input id="secret-input" type="password" value="demo-secret-placeholder" />
+        </div>
+      </section>
+      <section class="card" data-testid="dev-lens-card">
+        <h2>Developer Lens &amp; Delayed Menu</h2>
+        <div class="lens-sample" data-testid="lens-sample">Measured Design Token Block</div>
+        <button type="button" class="menu-trigger" id="menu-btn" data-testid="menu-trigger">
+          Open Hover/Delayed Menu
+        </button>
+        <div class="menu-popup" id="menu-popup" data-testid="menu-popup">DELAYED_MENU_VISIBLE</div>
+      </section>
+      <section class="card" style="grid-column: span 2" data-testid="compare-sample-card">
+        <h2>Before / After Local Assets</h2>
+        <div class="compare-grid">
+          <img src="./assets/before-sample.png" alt="Before comparison fixture" />
+          <img src="./assets/after-sample.png" alt="After comparison fixture" />
+        </div>
+      </section>
+    </main>
+    <script>
+      document.getElementById('dismiss-cookie').addEventListener('click', () => {
+        document.getElementById('cookie-bar').style.display = 'none';
+      });
+      document.getElementById('menu-btn').addEventListener('click', () => {
+        document.getElementById('menu-popup').classList.toggle('open');
+      });
+    </script>
+  </body>
+</html>

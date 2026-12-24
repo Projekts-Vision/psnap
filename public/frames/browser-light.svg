@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 764" fill="none" role="img" aria-label="Light browser window frame">
+  <title>Browser Frame (Light)</title>
+  <!-- Customizable via CSS custom properties: --frame-bg, --frame-chrome, --frame-border, --frame-bar, --frame-dot, --frame-text -->
+  <rect
+    x="0.5"
+    y="0.5"
+    width="1279"
+    height="763"
+    rx="14"
+    fill="var(--frame-bg, #ffffff)"
+    stroke="var(--frame-border, rgba(14,14,20,0.16))"
+  />
+  <!-- Top chrome bar (44px) -->
+  <path
+    d="M1 14C1 6.82 6.82 1 14 1h1252c7.18 0 13 5.82 13 13v30H1V14Z"
+    fill="var(--frame-chrome, #f2f2f7)"
+  />
+  <line x1="1" y1="44" x2="1279" y2="44" stroke="var(--frame-border, rgba(14,14,20,0.1))" />
+  <!-- Generic monochrome window control dots -->
+  <circle cx="22" cy="22" r="5" fill="var(--frame-dot, #b8b8c8)" />
+  <circle cx="40" cy="22" r="5" fill="var(--frame-dot, #b8b8c8)" />
+  <circle cx="58" cy="22" r="5" fill="var(--frame-dot, #b8b8c8)" />
+  <!-- Generic address bar -->
+  <rect
+    x="340"
+    y="9"
+    width="600"
+    height="26"
+    rx="7"
+    fill="var(--frame-bar, #ffffff)"
+    stroke="var(--frame-border, rgba(14,14,20,0.12))"
+  />
+  <!-- Lock icon (generic stroke) -->
+  <g stroke="var(--frame-text, #5c5c72)" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.85">
+    <rect x="580" y="21" width="8" height="6" rx="1.5" />
+    <path d="M582 21v-2a2 2 0 1 1 4 0v2" />
+  </g>
+  <text
+    id="frame-url-label"
+    x="596"
+    y="26"
+    fill="var(--frame-text, #3f3f52)"
+    font-family="Outfit, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif"
+    font-size="12"
+    font-weight="400"
+    letter-spacing="0.01em"
+  >example.com</text>
+  <!-- Viewport slot: x=0, y=44, width=1280, height=720 -->
+  <rect
+    id="viewport-slot"
+    x="0"
+    y="44"
+    width="1280"
+    height="720"
+    fill="var(--frame-viewport, #f6f6fa)"
+  />
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 820" fill="none" role="img" aria-label="Generic desktop display frame">
+  <title>Desktop Frame</title>
+  <!-- Outer bezel: generic flat display shell with zero trademarked hardware details -->
+  <rect
+    x="2"
+    y="2"
+    width="1316"
+    height="760"
+    rx="20"
+    fill="var(--frame-body, #13131b)"
+    stroke="var(--frame-border, rgba(255,255,255,0.16))"
+    stroke-width="2"
+  />
+  <!-- Subtle camera sensor dot -->
+  <circle cx="660" cy="14" r="3" fill="var(--frame-dot, #2b2b3a)" />
+  <!-- Viewport slot: x=20, y=24, width=1280, height=720 -->
+  <rect
+    id="viewport-slot"
+    x="20"
+    y="24"
+    width="1280"
+    height="720"
+    rx="6"
+    fill="var(--frame-viewport, #050507)"
+    stroke="var(--frame-border, rgba(255,255,255,0.08))"
+  />
+  <!-- Minimal stand neck & foot -->
+  <path
+    d="M570 762h180l-14 40H584l-14-40Z"
+    fill="var(--frame-stand, #1c1c27)"
+    stroke="var(--frame-border, rgba(255,255,255,0.1))"
+  />
+  <rect
+    x="490"
+    y="802"
+    width="340"
+    height="14"
+    rx="7"
+    fill="var(--frame-stand, #1c1c27)"
+    stroke="var(--frame-border, rgba(255,255,255,0.12))"
+  />
+</svg>
